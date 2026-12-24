@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="政治學、國際關係、環境政治、環境外交與永續金融的個人學術網站。">
+  <title>個人學術網站 | Academic Portfolio</title>
+  <style>
+    :root{
+      --ink:#182c3b; --muted:#52636b; --accent:#245b50;
+      --paper:#f8f7f3; --white:#fff; --line:#dce2dd;
+      --heading:Georgia,"Noto Serif TC","PMingLiU",serif;
+      --body:system-ui,"Microsoft JhengHei","Malgun Gothic",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:8rem}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--body)}
+    a{color:var(--accent);text-underline-offset:4px}
+    button,a{touch-action:manipulation}
+    a:focus-visible,button:focus-visible{outline:3px solid #b27635;outline-offset:4px}
+    .skip{position:absolute;left:12px;top:-100px;padding:8px;background:var(--white);z-index:5}
+    .skip:focus{top:12px}
+    header{background:var(--white);border-top:4px solid var(--accent);border-bottom:1px solid var(--line)}
+    .topbar{max-width:1150px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-family:var(--heading);font-weight:700;color:var(--ink);text-decoration:none;font-size:1.12rem}
+    .languages{display:flex;gap:4px;flex-wrap:wrap}
+    .languages button{cursor:pointer;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);padding:6px 10px;font:inherit;font-size:.86rem}
+    .languages button[aria-pressed="true"]{background:#e6f0e9;color:#18483e;border-color:#c6dbd0;font-weight:700}
+    nav{max-width:1150px;margin:auto;padding:0 28px 13px;display:flex;flex-wrap:wrap;gap:8px 24px}
+    nav a{text-decoration:none;color:var(--ink);font-size:.93rem}
+    nav a:hover{text-decoration:underline;color:var(--accent)}
+    .layout{max-width:1150px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:48px;margin:auto;padding:52px 28px 64px}
+    aside{border-right:1px solid var(--line);padding-right:28px;align-self:start}
+    .portrait{display:block;width:132px;height:132px;object-fit:cover;border-radius:7px;margin-bottom:18px;background:#e0e6e2}
+    [hidden]{display:none!important}
+    .name{font-family:var(--heading);font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}
+    .alt-name{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+    .status{font-size:.93rem;color:var(--muted);margin:0 0 24px}
+    .aside-label{font-weight:700;font-size:.85rem;margin:24px 0 8px;color:var(--accent)}
+    .interests{margin:0;padding-left:19px;color:var(--muted);font-size:.92rem}
+    .quicklink{display:block;margin-top:10px;font-size:.93rem}
+    .content{min-width:0}
+    section{margin:0 0 42px;scroll-margin-top:24px}
+    .hero{padding:0 0 28px;border-bottom:1px solid var(--line)}
+    .hero h2{font:700 clamp(1.8rem,4vw,2.7rem)/1.2 var(--heading);margin:0 0 18px;letter-spacing:-.025em}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+    .action{display:inline-block;text-decoration:none;border-radius:5px;border:1px solid var(--accent);padding:8px 15px;font-size:.9rem;font-weight:650}
+    .action.primary{background:var(--accent);color:white}
+    .action.secondary{background:transparent;color:var(--accent)}
+    .section-title{font:700 1.5rem/1.4 var(--heading);margin:0 0 6px}
+    .section-desc{margin:0 0 19px;color:var(--muted);font-size:.95rem}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .item{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:18px 19px}
+    .item h3{font-size:1rem;line-height:1.45;margin:0 0 8px}
+    .item p{color:var(--muted);font-size:.91rem;margin:0}
+    .item a{display:inline-block;margin-top:8px;font-size:.9rem}
+    .plain-list{display:grid;gap:0;border-top:1px solid var(--line)}
+    .plain-list .item{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:15px 0}
+    .outreach-note{border-left:3px solid var(--accent);background:#eaf0ea;padding:12px 16px;margin:16px 0 0;color:var(--ink);font-size:.91rem}
+    .cv-list{display:grid;grid-template-columns:135px 1fr;margin:0;border-top:1px solid var(--line)}
+    .cv-list dt,.cv-list dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+    .cv-list dt{font-weight:700;font-size:.93rem;padding-right:14px}
+    .cv-list dd{color:var(--muted);font-size:.94rem}
+    .contact{padding:20px 22px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+    .contact p{margin:0 0 10px}
+    .contact p:last-child{margin-bottom:0}
+    footer{background:var(--white);border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:20px 24px;font-size:.82rem}
+    @media(max-width:760px){
+      html{scroll-padding-top:1rem}
+      .topbar,nav{padding-left:18px;padding-right:18px}
+      .layout{grid-template-columns:1fr;gap:30px;padding:30px 18px 45px}
+      aside{border-right:0;border-bottom:1px solid var(--line);padding:0 0 22px}
+      .interests{display:flex;flex-wrap:wrap;gap:4px 24px;padding-left:18px}
+      .cards{grid-template-columns:1fr}
+      nav{gap:8px 17px}
+      .cv-list{grid-template-columns:100px 1fr}
+      .hero h2{font-size:2rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{
+      :root{--paper:#fff}
+      header,.actions,footer,.skip{display:none}
+      .layout{display:block;padding:0}
+      aside{border:0;padding:0;margin-bottom:24px}
+      section,.item{break-inside:avoid}
+      .item{background:white}
+    }
+
+    /* Climate education — inherits the academic site's palette and responsive grids. */
+    .climate-intro{margin:16px 0 0;padding:22px 24px;background:#eaf0ea;border:1px solid #d0dfd4;border-radius:7px}
+    .climate-intro h3{font:700 clamp(1.2rem,2.4vw,1.65rem)/1.35 var(--heading);color:var(--accent);margin:0 0 12px}
+    .climate-intro p{font-size:.95rem;margin:0 0 10px;color:var(--muted)}
+    .climate-intro p:last-child{margin-bottom:0}
+    .outreach-group{margin-top:26px}
+    .outreach-heading{font-size:1.1rem;margin:0 0 12px;line-height:1.4;color:var(--ink)}
+    #outreach .item h4{font-size:1rem;line-height:1.5;margin:0 0 8px}
+    #outreach .item .talk-audience{display:inline-block;font-weight:650;font-size:.78rem;color:var(--accent);background:#e8f0e9;border-radius:4px;padding:2px 7px;margin:0 0 9px}
+    #outreach .resource-list{margin-top:12px}
+    .climate-small-note{margin:12px 0 0;font-size:.83rem;color:var(--muted)}
+    .climate-materials{font-size:.94rem;color:var(--muted);margin:0}
+    .climate-planning{margin-top:14px}
+    @media(max-width:760px){.climate-intro{padding:17px 18px}}
+  </style>
+</head>
+<body>
+  <a class="skip" id="skip" href="#main">跳至主要內容</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" id="brand" href="#about">個人學術網站</a>
+      <div class="languages" id="languages" role="group" aria-label="語言選擇">
+        <button type="button" data-lang="zh" lang="zh-Hant" aria-pressed="true">繁體中文</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+    <nav id="nav" aria-label="主要導覽"></nav>
+  </header>
+  <div class="layout">
+    <aside aria-labelledby="name">
+      <img class="portrait" id="portrait" alt="" hidden>
+      <h1 class="name" id="name"></h1>
+      <p class="alt-name" id="altName"></p>
+      <p class="status" id="status"></p>
+      <h2 class="aside-label" id="interestLabel"></h2>
+      <ul class="interests" id="interests"></ul>
+      <a class="quicklink" id="cvLink" href="#cv"></a>
+      <a class="quicklink" id="pdfLink" hidden></a>
+    </aside>
+    <main class="content" id="main">
+      <section class="hero" id="about" aria-labelledby="heroTitle">
+        <h2 id="heroTitle"></h2>
+        <div id="intro"></div>
+        <div class="actions">
+          <a class="action primary" id="researchButton" href="#research"></a>
+          <a class="action secondary" id="outreachButton" href="#outreach"></a>
+        </div>
+      </section>
+      <section id="research" aria-labelledby="researchTitle">
+        <h2 class="section-title" id="researchTitle"></h2>
+        <p class="section-desc" id="researchDesc"></p>
+        <div class="cards" id="researchCards"></div>
+      </section>
+      <section id="works" aria-labelledby="worksTitle">
+        <h2 class="section-title" id="worksTitle"></h2>
+        <p class="section-desc" id="worksDesc"></p>
+        <div class="plain-list" id="worksList"></div>
+      </section>
+      <section id="outreach" aria-labelledby="outreachTitle">
+        <h2 class="section-title" id="outreachTitle"></h2>
+        <div class="climate-intro">
+          <h3 id="outreachLead"></h3>
+          <div id="outreachIntro"></div>
+        </div>
+        <p class="outreach-note climate-planning" id="outreachDesc"></p>
+        <div class="outreach-group">
+          <h3 class="outreach-heading" id="talkTitle"></h3>
+          <div class="cards" id="talkCards"></div>
+        </div>
+        <div class="outreach-group">
+          <h3 class="outreach-heading" id="formatTitle"></h3>
+          <div class="cards" id="formatCards"></div>
+        </div>
+        <div class="outreach-group">
+          <h3 class="outreach-heading" id="resourcesTitle"></h3>
+          <p class="section-desc" id="resourcesDesc"></p>
+          <div class="plain-list" id="resourceList"></div>
+          <p class="climate-small-note" id="licenseNote"></p>
+        </div>
+        <div class="outreach-group">
+          <h3 class="outreach-heading" id="materialsTitle"></h3>
+          <p class="climate-materials" id="materialsText"></p>
+        </div>
+        <p class="outreach-note" id="outreachNote"></p>
+        <div class="actions">
+          <a class="action secondary" id="outreachContact" href="#contact"></a>
+        </div>
+      </section>
+      <section id="cv" aria-labelledby="cvTitle">
+        <h2 class="section-title" id="cvTitle"></h2>
+        <p class="section-desc" id="cvDesc"></p>
+        <dl class="cv-list" id="cvList"></dl>
+      </section>
+      <section id="contact" aria-labelledby="contactTitle">
+        <h2 class="section-title" id="contactTitle"></h2>
+        <div class="contact">
+          <p id="contactText"></p>
+          <p id="contactMethod"></p>
+        </div>
+      </section>
+      <noscript>本網站的語言及內容顯示需要 JavaScript。請開啟瀏覽器的 JavaScript 功能。 JavaScript is required to display the site.</noscript>
+    </main>
+  </div>
+  <footer id="footer"></footer>
+
+  <script>
+    "use strict";
+
+    // ===== 1. 修改個人資料 / EDIT YOUR PROFILE =====
+    // 使用你願意公開的姓名。不要填生日、住址、私人電話或學生資料。
+    // Fill in only information that is appropriate for public release.
+    const PROFILE = {
+      name: {
+        zh: "施怡君",
+        en: "SHIH YI JYUN",
+        ko: "스이쥔" // 如有正式使用的韓文姓名，可以替換。無須自創韓文姓名。
+      },
+      portrait: "", // 可留空；如需使用自己的公開照片，先上傳 photo.jpg，再填 "photo.jpg"
+      cvPdf: { zh: "", en: "", ko: "" }, // 例如 "CV_ZH.pdf"，先上傳去除私人資料的 PDF
+      contact: { zh: "", en: "", ko: "" } // 建議填適合公開的機構／教師協調管道，不填私人聯絡資訊
+    };
+
+    // ===== 2. 網站內容 / EDIT YOUR CONTENT =====
+    // 研究方向、精選成果與學術經歷依照已提供的資料整理；演講為建議主題，非過往演講紀錄。
+    // 修改 works 和 cv 前，請確認資訊及成果真實，附上可公開的連結。
+    const DATA = {
+      zh: {
+        lang: "zh-Hant", site: "個人學術網站",
+        skip: "跳至主要內容", languageLabel: "語言選擇", navLabel: "主要導覽",
+        nav: ["關於我", "研究方向", "學術成果", "氣候教育", "學術履歷", "聯絡"],
+        status:"資深助理研究員｜國立臺灣大學風險社會與政策研究中心",
+        interestLabel: "研究興趣",
+        interests:["政治學與國際關係", "環境治理與外交", "再生能源治理", "碳定價", "永續金融"],
+        cvLink: "瀏覽學術履歷", download: "下載公開版履歷（PDF）",
+        hero:"東亞氣候、能源與治理",
+        intro:[
+          "我目前任職於國立臺灣大學風險社會與政策研究中心，擔任資深助理研究員，於國立中山大學政治學研究所取得碩士學位，並曾赴韓國國立釜慶大學（Pukyong National University）進行交換學生研修。",
+          "以政治學與國際關係為學術訓練基礎，我的研究主要探討制度安排、公共政策與利害關係人互動如何形塑東亞氣候與能源轉型，並以再生能源治理、碳定價及永續金融為核心研究專長。研究領域涵蓋能源與氣候政策、環境治理與外交、產業去碳轉型及永續金融分類法，特別關注亞洲地區的政策發展，以及臺灣與韓國的比較研究。",
+          "透過比較制度分析、法規與政策文件分析，以及利害關係人訪談等實證研究方法，我探討不同政治經濟與制度脈絡下，氣候政策目標如何轉化為具可行性的治理機制與實際轉型決策。",
+          "研究成果曾發表於《Issues & Studies》、《Journal of Asian Public Policy》及《Sustainability》等同儕審查學術期刊。除學術研究外，我亦積極參與政策分析、國際學術交流、公共知識傳播與教育推廣，致力於促進學術研究、公共政策與社會實踐之間的對話，深化社會對氣候治理與永續轉型議題的理解。"
+        ],
+        viewResearch: "探索研究方向", viewOutreach:"了解氣候教育",
+        researchTitle: "研究方向",
+        researchDesc:"以比較制度分析與公共政策視角，探討東亞永續轉型的政治與治理問題。",
+        research:[
+          {"title": "再生能源治理", "desc": "離岸風電、漁業協調、利害關係人參與與利益共享制度。"},
+          {"title": "碳定價與產業去碳轉型", "desc": "發展型國家的碳市場、碳定價機制及產業轉型的制度與政策挑戰。"},
+          {"title": "永續金融", "desc": "亞洲永續金融分類法、金融監管、氣候政策與產業轉型。"},
+          {"title": "環境政治、外交與治理", "desc": "東亞比較氣候政策、國際合作、中央地方治理與環境外交。"}
+        ],
+        worksTitle:"學術成果",
+        worksDesc:"精選同儕審查期刊論文。",
+        works:[
+          {"title": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea.", "desc": "Issues & Studies｜2024", "url": ""},
+          {"title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea.", "desc": "Journal of Asian Public Policy｜2026｜第一作者", "url": ""},
+          {"title": "The Predicament of Carbon Pricing Under Developmental States.", "desc": "Sustainability｜2026", "url": ""}
+        ],
+        openWork:"查看成果",
+        outreachTitle:"氣候變遷教育與校園巡迴講座",
+        outreachLead:"氣候未來：從校園走向世界",
+        outreachIntro:[
+          "氣候變遷不僅是環境與科學議題，也涉及政治制度、公共政策、經濟發展、國際合作及社會公平。",
+          "基於政治學、國際關係與氣候能源政策的研究背景，我希望將學術研究與國際氣候治理知識帶入國高中課堂，透過國際比較案例、情境討論與探究式學習，培養學生的氣候素養、批判思考及公民參與能力。"
+        ],
+        outreachDesc:"課程與自編教材目前正規劃開發中；以下為擬議講題，並非已開辦的課程或過往演講紀錄。",
+        talkTitle:"校園講座主題",
+        talks:[
+          {"title": "氣候變遷與我們的未來", "meta": "國中・高中", "desc": "從氣候科學、極端天氣與日常生活出發，建立基礎氣候素養。"},
+          {"title": "一度電從哪裡來？能源轉型與社會", "meta": "國中・高中", "desc": "認識發電結構、再生能源與能源安全，討論能源轉型中的政策選擇。"},
+          {"title": "風機、漁民與海洋：誰決定能源的未來？", "meta": "高中", "desc": "從臺灣、日本及韓國的離岸風電案例，理解利害關係人的觀點與利益共享機制。"},
+          {"title": "氣候外交：世界如何共同解決氣候危機？", "meta": "國中・高中", "desc": "認識國際氣候合作、COP 與氣候談判，練習從不同國家的角度思考。"},
+          {"title": "碳排放為什麼有價格？", "meta": "高中", "desc": "理解碳費、碳稅與排放交易制度，討論公共政策的選擇與影響。"},
+          {"title": "氣候正義：每個人面對的氣候危機都一樣嗎？", "meta": "國中・高中", "desc": "探討世代、地區、產業與不同群體所面對的氣候風險。"},
+          {"title": "如果我是市長：打造淨零城市", "meta": "國中・高中", "desc": "透過情境討論與政策設計，思考交通、能源與地方氣候治理。"}
+        ],
+        formatTitle:"規劃中的講座形式",
+        formats:[
+          {"title": "50 分鐘｜單節講座", "desc": "氣候素養、主題案例、互動提問與重點反思。"},
+          {"title": "100 分鐘｜雙節工作坊", "desc": "主題講解、小組討論、模擬談判或政策設計及成果交流。"}
+        ],
+        resourcesTitle:"韓國氣候教育參考資源",
+        resourcesDesc:"供教師與教材開發參考；各連結通往原始機構，並非本站自編教材。",
+        resources:[
+          {"title": "碳中和校園｜國中教師與學生教材", "desc": "韓國國家環境教育中心：教師手冊、學生教材與課堂 PPT。", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12585"},
+          {"title": "碳中和校園｜高中教師與學生教材", "desc": "韓國國家環境教育中心：高中分齡教學資源及 PPT。", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12586"},
+          {"title": "氣候變遷與低碳生活實踐｜中等教育 PPT", "desc": "韓國環境部、氣象廳及教育部共同發行的氣候教育簡報。", "url": "https://www.keep.go.kr/front/intro/envEduPlcyDta/bsnsOperDtaDetail.html?dtaid=3158"},
+          {"title": "大學生氣候變遷學院", "desc": "韓國國會氣候變遷論壇：氣候教育與國際氣候治理培育計畫。", "url": "https://www.climateforum.or.kr/c/activity4"},
+          {"title": "GIST 氣候變遷學院", "desc": "韓國光州科學技術院：跨領域氣候科學、能源、政策與制度課程規劃（PDF）。", "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html?file_id=41036&mode=D&no=176023#page=2"}
+        ],
+        resourceLink:"前往原始資源",
+        licenseNote:"使用教材前請查看原始頁面的授權（如 KOGL 公共著作授權）；翻譯及改編需符合相應條件。",
+        materialsTitle:"自編教材與活動紀錄",
+        materialsText:"未來將依國高中課程需求規劃簡報、教師指引、學習單及模擬活動教材。校園講座與活動紀錄將於實際辦理後更新。",
+        outreachNote:"合作規劃可由學校教師或正式教育機構依課程需求協調。適用領域包括公民、地理、跨領域探究及自主學習。",
+        outreachContact:"學術交流與校園合作",
+        cvTitle:"學術履歷",cvDesc:"公開版履歷僅呈現適合公開且可查證的資料。",
+        cv:[
+          ["教育背景", "國立中山大學政治學研究所碩士；韓國國立釜慶大學交換學生。"],
+          ["現職", "國立臺灣大學風險社會與政策研究中心 資深助理研究員（2023.11–至今）。"],
+          ["研究經歷", "國立臺灣大學風險社會與政策研究中心 助理研究員（2021.8–2023.11）；國立中山大學研究經歷。"],
+          ["研究方法", "比較制度分析、法規與政策文件分析、利害關係人訪談、問卷調查、焦點團體及政策諮詢。"],
+          ["成果與活動", "同儕審查論文、政策報告、國際學術交流及公共知識傳播。"]
+        ],
+        contactTitle:"學術交流與演講邀約",
+        contactText:"歡迎透過適當的學術或校方管道進行研究交流，並由活動主辦單位協調校園教育推廣。",
+        contactDefault:"正式公開聯絡管道尚待設定。",
+        footer:"個人學術網站"
+      },
+      en: {
+        lang:"en", site:"Academic Portfolio",
+        skip:"Skip to main content",languageLabel:"Language selection",navLabel:"Main navigation",
+        nav:["About", "Research", "Academic work", "Climate education", "CV", "Contact"],
+        status:"Senior Assistant Researcher | Risk Society and Policy Research Center, National Taiwan University",
+        interestLabel:"Research interests",
+        interests:["Political Science & International Relations", "Environmental Governance & Diplomacy", "Renewable Energy Governance", "Carbon Pricing", "Sustainable Finance"],
+        cvLink:"View curriculum vitae",download:"Download public CV (PDF)",
+        hero:"Climate, Energy & Governance in East Asia",
+        intro:[
+          "I am a Senior Assistant Researcher at the Risk Society and Policy Research Center (RSPRC), National Taiwan University. I hold a master’s degree in political science from National Sun Yat-sen University and previously studied as an exchange student at Pukyong National University in South Korea.",
+          "Drawing on my academic training in political science and international relations, my research examines how institutions, public policy, and stakeholder relationships shape climate and energy transitions in East Asia. My core areas of expertise are renewable energy governance, carbon pricing, and sustainable finance. My broader research interests encompass energy and climate policy, environmental governance and diplomacy, industrial decarbonization, and sustainable finance taxonomies, with particular attention to policy developments across Asia and comparative research on Taiwan and South Korea.",
+          "Through comparative institutional analysis, regulatory and policy document analysis, and empirical research involving stakeholder interviews, I investigate how climate policy objectives are translated into workable governance mechanisms and transition decisions across different political-economic and institutional contexts.",
+          "My peer-reviewed research has been published in Issues & Studies, the Journal of Asian Public Policy, and Sustainability. Beyond academic research, I actively engage in policy analysis, international academic exchange, public research communication, and educational outreach. I aim to foster dialogue between academic research, public policymaking, and societal practice while advancing public understanding of climate governance and sustainability transitions."
+        ],
+        viewResearch:"Explore research",viewOutreach:"Explore climate education",
+        researchTitle:"Research interests",
+        researchDesc:"Comparative institutional analysis and public policy perspectives on sustainability transitions in East Asia.",
+        research:[
+          {"title": "Renewable energy governance", "desc": "Offshore wind, fisheries coordination, stakeholder participation, and benefit-sharing arrangements."},
+          {"title": "Carbon pricing and industrial decarbonization", "desc": "Carbon markets, pricing mechanisms in developmental states, and institutional challenges of industrial transitions."},
+          {"title": "Sustainable finance", "desc": "Asian sustainable finance taxonomies, financial regulation, climate policy, and industrial transitions."},
+          {"title": "Environmental politics, diplomacy and governance", "desc": "Comparative climate policy in East Asia, international cooperation, central-local governance, and environmental diplomacy."}
+        ],
+        worksTitle:"Academic work",
+        worksDesc:"Selected peer-reviewed journal articles.",
+        works:[
+          {"title": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea.", "desc": "Issues & Studies | 2024", "url": ""},
+          {"title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea.", "desc": "Journal of Asian Public Policy | 2026 | First author", "url": ""},
+          {"title": "The Predicament of Carbon Pricing Under Developmental States.", "desc": "Sustainability | 2026", "url": ""}
+        ],
+        openWork:"View work",
+        outreachTitle:"Climate Education & School Outreach",
+        outreachLead:"Climate Futures: From Classrooms to the World",
+        outreachIntro:[
+          "Climate change is not only an environmental and scientific issue; it also raises questions about political institutions, public policy, economic development, international cooperation, and social justice.",
+          "Drawing on political science, international relations, and climate and energy policy research, I aim to bring research and global climate governance into secondary-school classrooms. Comparative cases, scenario-based discussions, and inquiry-based learning can help students develop climate literacy, critical thinking, and civic engagement."
+        ],
+        outreachDesc:"Courses and original teaching materials are currently in development. The following topics are proposals, not records of past school lectures or confirmed offerings.",
+        talkTitle:"Proposed school talk topics",
+        talks:[
+          {"title": "Climate Change and Our Future", "meta": "Junior & senior high", "desc": "Build climate literacy through climate science, extreme weather, and everyday experiences."},
+          {"title": "Where Does Our Electricity Come From?", "meta": "Junior & senior high", "desc": "Explore electricity generation, renewable energy, energy security, and policy choices in the energy transition."},
+          {"title": "Offshore Wind, Fisheries, and the Ocean: Who Shapes Our Energy Future?", "meta": "Senior high", "desc": "Compare cases from Taiwan, Japan, and South Korea to understand stakeholder perspectives and benefit-sharing arrangements."},
+          {"title": "Climate Diplomacy: How Can the World Address Climate Change Together?", "meta": "Junior & senior high", "desc": "Explore international climate cooperation, COP, and climate negotiations from different national perspectives."},
+          {"title": "Why Does Carbon Have a Price?", "meta": "Senior high", "desc": "Understand carbon fees, taxes, and emissions trading, and discuss the effects of public policy choices."},
+          {"title": "Climate Justice: Do We All Face the Same Climate Risks?", "meta": "Junior & senior high", "desc": "Explore how climate risks differ across generations, regions, industries, and social groups."},
+          {"title": "If I Were Mayor: Designing a Net-Zero City", "meta": "Junior & senior high", "desc": "Use scenario-based discussion and policy design to explore transport, energy, and local climate governance."}
+        ],
+        formatTitle:"Proposed teaching formats",
+        formats:[
+          {"title": "50 minutes | Single-session talk", "desc": "Climate literacy, a case study, interactive questions, and reflection."},
+          {"title": "100 minutes | Two-session workshop", "desc": "Topic introduction, group discussion, a mock negotiation or policy design exercise, and sharing outcomes."}
+        ],
+        resourcesTitle:"Climate education resources from South Korea",
+        resourcesDesc:"External references for teachers and curriculum development. These are links to original institutions, not teaching materials created by this website.",
+        resources:[
+          {"title": "Carbon-neutral schools | Middle-school materials", "desc": "Korea National Environmental Education Center: teacher and student materials and classroom presentations.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12585"},
+          {"title": "Carbon-neutral schools | High-school materials", "desc": "Korea National Environmental Education Center: age-appropriate high-school resources and presentations.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12586"},
+          {"title": "Climate change and low-carbon living | Secondary-school presentations", "desc": "Jointly issued by the Korean environment, meteorological, and education authorities.", "url": "https://www.keep.go.kr/front/intro/envEduPlcyDta/bsnsOperDtaDetail.html?dtaid=3158"},
+          {"title": "University Student Climate Change Academy", "desc": "National Assembly Forum on Climate Change: climate education and international climate governance training.", "url": "https://www.climateforum.or.kr/c/activity4"},
+          {"title": "GIST Climate Change Academy", "desc": "Gwangju Institute of Science and Technology: interdisciplinary climate science, energy, and policy curriculum outline (PDF).", "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html?file_id=41036&mode=D&no=176023#page=2"}
+        ],
+        resourceLink:"Visit original resource",
+        licenseNote:"Check the original resource’s license (such as KOGL) before reuse. Translation and adaptation must comply with its terms.",
+        materialsTitle:"Original teaching materials & activity records",
+        materialsText:"Presentations, teacher guides, worksheets, and simulation activities are planned for different secondary-school needs. Actual school outreach records will be added when activities have taken place.",
+        outreachNote:"School teachers or appropriate educational institutions may coordinate future activities according to curriculum needs, including civics, geography, interdisciplinary inquiry, and independent learning.",
+        outreachContact:"Academic exchange & school collaboration",
+        cvTitle:"Curriculum vitae",cvDesc:"A public CV containing only verified and appropriate information.",
+        cv:[
+          ["Education", "Master’s degree in political science, National Sun Yat-sen University; exchange student, Pukyong National University, South Korea."],
+          ["Current position", "Senior Assistant Researcher, Risk Society and Policy Research Center, National Taiwan University (Nov 2023–present)."],
+          ["Research experience", "Assistant Researcher, RSPRC, National Taiwan University (Aug 2021–Nov 2023); prior research experience at National Sun Yat-sen University."],
+          ["Research methods", "Comparative institutional analysis, regulatory and documentary analysis, stakeholder interviews, surveys, focus groups, and policy consultations."],
+          ["Outputs & activities", "Peer-reviewed publications, policy reports, international academic exchange, and public research communication."]
+        ],
+        contactTitle:"Academic exchange and school invitations",
+        contactText:"Academic exchange and educational outreach may be coordinated through appropriate institutional or school channels.",
+        contactDefault:"An official public contact channel has not yet been specified.",
+        footer:"Academic Portfolio"
+      },
+      ko: {
+        lang:"ko",site:"개인 학술 포트폴리오",
+        skip:"본문 바로가기",languageLabel:"언어 선택",navLabel:"주 메뉴",
+        nav:["소개", "연구", "학술 성과", "기후교육", "학술 이력서", "연락"],
+        status:"선임 보조연구원 | 국립대만대학교 위험사회 및 정책연구센터",
+        interestLabel:"연구 관심 분야",
+        interests:["정치학과 국제관계", "환경 거버넌스 및 환경외교", "재생에너지 거버넌스", "탄소가격제", "지속가능금융"],
+        cvLink:"학술 이력서 보기",download:"공개용 이력서 다운로드 (PDF)",
+        hero:"동아시아의 기후·에너지와 거버넌스",
+        intro:[
+          "현재 국립대만대학교 위험사회 및 정책연구센터(RSPRC)에서 선임 보조연구원으로 근무하고 있습니다. 국립중산대학교 정치학연구소에서 석사학위를 취득하였으며, 대한민국 국립부경대학교에서 교환학생으로 수학한 경험이 있습니다.",
+          "정치학과 국제관계 분야의 학문적 배경을 바탕으로 제도적 환경, 공공정책 및 이해관계자 간의 상호작용이 동아시아의 기후·에너지 전환에 어떠한 영향을 미치는지 연구하고 있습니다. 주요 연구 분야는 재생에너지 거버넌스, 탄소가격제 및 지속가능금융입니다. 또한 에너지·기후정책, 환경 거버넌스와 환경외교, 산업 탈탄소화, 지속가능금융 분류체계에 관심을 두고 있으며, 특히 아시아 지역의 정책 발전과 대만·한국 간 비교연구에 주목하고 있습니다.",
+          "비교제도분석, 법규 및 정책문서 분석, 이해관계자 인터뷰 등의 실증적 연구 방법을 활용하여 다양한 정치경제적·제도적 맥락에서 기후정책 목표가 실현 가능한 거버넌스 메커니즘과 실제 전환 의사결정으로 이어지는 과정을 탐구하고 있습니다.",
+          "연구 성과는 Issues & Studies, Journal of Asian Public Policy, Sustainability 등의 동료심사 학술지에 게재되었습니다. 학술 연구뿐만 아니라 정책 분석, 국제 학술 교류, 대중을 위한 연구 성과 전달 및 교육 활동에도 적극적으로 참여하고 있습니다. 이를 통해 학술 연구, 공공정책 및 사회적 실천 간의 대화를 촉진하고 기후 거버넌스와 지속가능한 전환에 대한 사회적 이해를 증진하고자 합니다."
+        ],
+        viewResearch:"연구 분야 보기",viewOutreach:"기후교육 알아보기",
+        researchTitle:"연구 관심 분야",
+        researchDesc:"비교제도분석과 공공정책의 관점에서 동아시아 지속가능 전환의 정치적·제도적 과제를 탐구합니다.",
+        research:[
+          {"title": "재생에너지 거버넌스", "desc": "해상풍력, 어업 조정, 이해관계자 참여와 이익공유 제도."},
+          {"title": "탄소가격제와 산업 탈탄소화", "desc": "발전국가의 탄소시장과 탄소가격제, 산업 전환의 제도적·정책적 과제."},
+          {"title": "지속가능금융", "desc": "아시아 지속가능금융 분류체계, 금융 규제, 기후정책과 산업 전환."},
+          {"title": "환경정치·외교와 거버넌스", "desc": "동아시아 비교 기후정책, 국제 협력, 중앙·지방 거버넌스와 환경외교."}
+        ],
+        worksTitle:"학술 성과",
+        worksDesc:"주요 동료심사 학술지 논문.",
+        works:[
+          {"title": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea.", "desc": "Issues & Studies | 2024", "url": ""},
+          {"title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea.", "desc": "Journal of Asian Public Policy | 2026 | 제1저자", "url": ""},
+          {"title": "The Predicament of Carbon Pricing Under Developmental States.", "desc": "Sustainability | 2026", "url": ""}
+        ],
+        openWork:"성과 보기",
+        outreachTitle:"기후변화 교육 및 학교 방문 강연",
+        outreachLead:"기후의 미래: 교실에서 세계로",
+        outreachIntro:[
+          "기후변화는 환경과 과학의 문제일 뿐만 아니라 정치 제도, 공공정책, 경제 발전, 국제 협력, 사회적 형평성과도 관련된 문제입니다.",
+          "정치학, 국제관계, 기후·에너지 정책 연구를 바탕으로 중·고등학교 교실에 학술 연구와 글로벌 기후 거버넌스에 관한 지식을 전달하고자 합니다. 국가별 비교 사례, 상황 토론, 탐구 활동을 통해 학생들의 기후 소양, 비판적 사고 및 시민 참여 역량을 기르는 것을 목표로 합니다."
+        ],
+        outreachDesc:"강연과 자체 교육자료는 현재 기획·개발 단계입니다. 아래 주제는 제안된 내용으로 이미 운영된 수업이나 과거 학교 강연 실적이 아닙니다.",
+        talkTitle:"학교 강연 제안 주제",
+        talks:[
+          {"title": "기후변화와 우리의 미래", "meta": "중·고등학교", "desc": "기후과학, 극한기상과 일상생활을 통해 기초 기후 소양을 기릅니다."},
+          {"title": "전기는 어디에서 올까? 에너지 전환과 사회", "meta": "중·고등학교", "desc": "전력 생산 구조, 재생에너지, 에너지 안보를 이해하고 에너지 전환의 정책 선택을 토론합니다."},
+          {"title": "해상풍력, 어민과 바다: 에너지의 미래는 누가 결정할까?", "meta": "고등학교", "desc": "대만, 일본, 한국 해상풍력 사례를 통해 이해관계자의 관점과 이익공유 제도를 이해합니다."},
+          {"title": "기후외교: 세계는 어떻게 기후위기에 공동 대응할까?", "meta": "중·고등학교", "desc": "국제 기후협력, COP, 기후협상을 다양한 국가의 관점에서 살펴봅니다."},
+          {"title": "탄소 배출에 왜 가격을 매길까?", "meta": "고등학교", "desc": "탄소부담금, 탄소세, 배출권거래제를 이해하고 공공정책의 선택과 영향을 토론합니다."},
+          {"title": "기후정의: 모두가 같은 기후위기에 직면할까?", "meta": "중·고등학교", "desc": "세대, 지역, 산업 및 사회집단별 기후 위험의 차이를 살펴봅니다."},
+          {"title": "내가 시장이라면: 탄소중립 도시 만들기", "meta": "중·고등학교", "desc": "상황 토론과 정책 설계를 통해 교통, 에너지, 지방 기후 거버넌스를 탐구합니다."}
+        ],
+        formatTitle:"강연 운영 방식 (기획안)",
+        formats:[
+          {"title": "50분 | 한 차시 강연", "desc": "기후 소양, 사례 학습, 질의응답 및 성찰 활동."},
+          {"title": "100분 | 두 차시 워크숍", "desc": "주제 설명, 모둠 토론, 모의 협상 또는 정책 설계, 결과 공유."}
+        ],
+        resourcesTitle:"한국 기후변화 교육 참고자료",
+        resourcesDesc:"교사와 교육과정 개발을 위한 외부 참고자료입니다. 원래 기관의 자료로 연결되며, 본 사이트에서 제작한 교재는 아닙니다.",
+        resources:[
+          {"title": "탄소중립 학교 만들기 | 중학교 교사용·학생용 교재", "desc": "국가환경교육센터의 지도서, 학생용 교재 및 수업용 PPT.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12585"},
+          {"title": "탄소중립 학교 만들기 | 고등학교 교사용·학생용 교재", "desc": "국가환경교육센터의 고등학교 교육자료 및 수업용 PPT.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12586"},
+          {"title": "기후변화 및 저탄소생활 실천 | 중등용 PPT", "desc": "환경부, 기상청, 교육부가 공동 발간한 기후변화 교육자료.", "url": "https://www.keep.go.kr/front/intro/envEduPlcyDta/bsnsOperDtaDetail.html?dtaid=3158"},
+          {"title": "대학생 기후변화 아카데미", "desc": "국회기후변화포럼의 기후변화 교육 및 국제 기후 거버넌스 관련 프로그램.", "url": "https://www.climateforum.or.kr/c/activity4"},
+          {"title": "GIST 기후변화 아카데미", "desc": "광주과학기술원의 기후과학, 에너지, 정책 및 제도 관련 융합형 교육과정 소개(PDF).", "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html?file_id=41036&mode=D&no=176023#page=2"}
+        ],
+        resourceLink:"원본 자료 보기",
+        licenseNote:"교육자료를 활용하기 전 공공누리 등 원본 자료의 이용조건을 확인해 주세요. 번역 및 변경 시 해당 이용허락 조건을 준수해야 합니다.",
+        materialsTitle:"자체 교육자료 및 활동 기록",
+        materialsText:"중·고등학교 교육과정에 맞춘 강연 자료, 교사용 지도안, 학습지 및 모의 활동을 기획 중입니다. 실제 학교 교육 활동이 진행된 후 기록을 추가할 예정입니다.",
+        outreachNote:"사회, 지리, 융합 탐구 및 자기주도학습 등 교육과정에 맞춰 학교 교사 또는 공식 교육기관을 통해 협의를 진행할 수 있습니다.",
+        outreachContact:"학술 교류 및 학교 협력",
+        cvTitle:"학술 이력서",cvDesc:"공개에 적합하고 확인 가능한 정보만 포함합니다.",
+        cv:[
+          ["학력", "국립중산대학교 정치학 석사; 대한민국 국립부경대학교 교환학생."],
+          ["현직", "국립대만대학교 위험사회 및 정책연구센터 선임 보조연구원 (2023년 11월–현재)."],
+          ["연구 경험", "국립대만대학교 위험사회 및 정책연구센터 보조연구원 (2021년 8월–2023년 11월); 국립중산대학교 연구 경험."],
+          ["연구 방법", "비교제도분석, 법규 및 정책문서 분석, 이해관계자 인터뷰, 설문조사, 초점집단 및 정책 자문."],
+          ["성과 및 활동", "동료심사 학술 논문, 정책 보고서, 국제 학술 교류 및 연구 성과의 대중 전달."]
+        ],
+        contactTitle:"학술 교류 및 학교 강연 요청",
+        contactText:"적절한 학술 기관 또는 학교의 공식 경로를 통해 학술 교류와 교육 활동을 협의할 수 있습니다.",
+        contactDefault:"공식 공개 연락 경로는 아직 정해지지 않았습니다.",
+        footer:"개인 학술 포트폴리오"
+      }
+    };
+
+    // ===== 3. 顯示邏輯 / WEBSITE LOGIC =====
+    // 這一段不需要修改；它負責介面及三語切換。
+    const byId = id => document.getElementById(id);
+    const setText = (id,value) => { byId(id).textContent = value; };
+    const sectionIds = ["about","research","works","outreach","cv","contact"];
+    function node(tag,value){
+      const el = document.createElement(tag);
+      if (value !== undefined) el.textContent = value;
+      return el;
+    }
+    function safeLink(link){
+      if(!link || typeof link !== "string") return null;
+      try {
+        const target = new URL(link,location.href);
+        if (["https:","http:","file:"].includes(target.protocol)) return link;
+      } catch {}
+      return null;
+    }
+    function renderItems(id,items,linkLabel,headingTag="h3"){
+      const container=byId(id);
+      container.replaceChildren();
+      for(const item of items){
+        const article=node("article");
+        article.className="item";
+        article.append(node(headingTag,item.title));
+        if(item.meta){
+          const meta=node("p",item.meta);
+          meta.className="talk-audience";
+          article.append(meta);
+        }
+        article.append(node("p",item.desc));
+        const href=safeLink(item.url);
+        if(href){
+          const a=node("a",linkLabel);
+          a.href=href;
+          article.append(a);
+        }
+        container.append(article);
+      }
+    }
+    function render(lang,updateUrl=false){
+      if(!Object.hasOwn(DATA,lang)) lang="zh";
+      const d=DATA[lang];
+      document.documentElement.lang=d.lang;
+      document.title=PROFILE.name[lang]+" | "+d.site;
+      document.querySelector('meta[name="description"]').content=d.intro[0];
+      setText("skip",d.skip);setText("brand",PROFILE.name[lang]+" · "+d.site);
+      byId("languages").setAttribute("aria-label",d.languageLabel);
+      byId("nav").setAttribute("aria-label",d.navLabel);
+      for(const button of document.querySelectorAll("[data-lang]")){
+        button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
+      }
+      const nav=byId("nav");
+      nav.replaceChildren(...d.nav.map((label,i)=>{
+        const a=node("a",label);a.href="#"+sectionIds[i];return a;
+      }));
+      setText("name",PROFILE.name[lang]);
+      const alt=lang==="zh"?PROFILE.name.en:PROFILE.name.zh;
+      setText("altName",alt===PROFILE.name[lang]?"":alt);
+      setText("status",d.status);setText("interestLabel",d.interestLabel);
+      const portrait=byId("portrait");
+      const portraitUrl=safeLink(PROFILE.portrait);
+      if(portraitUrl){portrait.src=portraitUrl;portrait.alt=PROFILE.name[lang];portrait.hidden=false}
+      else {portrait.hidden=true;portrait.removeAttribute("src")}
+      portrait.onerror=()=>{portrait.hidden=true};
+      byId("interests").replaceChildren(...d.interests.map(s=>node("li",s)));
+      setText("cvLink",d.cvLink);
+      const pdf=byId("pdfLink"),pdfUrl=safeLink(PROFILE.cvPdf[lang]);
+      if(pdfUrl){pdf.href=pdfUrl;pdf.textContent=d.download;pdf.hidden=false}
+      else{pdf.hidden=true;pdf.removeAttribute("href")}
+      setText("heroTitle",d.hero);
+      byId("intro").replaceChildren(...d.intro.map(paragraph=>node("p",paragraph)));
+      setText("researchButton",d.viewResearch);setText("outreachButton",d.viewOutreach);
+      setText("researchTitle",d.researchTitle);setText("researchDesc",d.researchDesc);
+      renderItems("researchCards",d.research,d.openWork);
+      setText("worksTitle",d.worksTitle);setText("worksDesc",d.worksDesc);
+      renderItems("worksList",d.works,d.openWork);
+      setText("outreachTitle",d.outreachTitle);setText("outreachLead",d.outreachLead);
+      byId("outreachIntro").replaceChildren(...d.outreachIntro.map(p=>node("p",p)));
+      setText("outreachDesc",d.outreachDesc);setText("talkTitle",d.talkTitle);
+      renderItems("talkCards",d.talks,d.openWork,"h4");
+      setText("formatTitle",d.formatTitle);renderItems("formatCards",d.formats,d.openWork,"h4");
+      setText("resourcesTitle",d.resourcesTitle);setText("resourcesDesc",d.resourcesDesc);
+      renderItems("resourceList",d.resources,d.resourceLink,"h4");setText("licenseNote",d.licenseNote);
+      setText("materialsTitle",d.materialsTitle);setText("materialsText",d.materialsText);
+      setText("outreachNote",d.outreachNote);setText("outreachContact",d.outreachContact);
+      setText("cvTitle",d.cvTitle);setText("cvDesc",d.cvDesc);
+      const cvList=byId("cvList");cvList.replaceChildren();
+      for(const [label,value] of d.cv){cvList.append(node("dt",label),node("dd",value))}
+      setText("contactTitle",d.contactTitle);setText("contactText",d.contactText);
+      setText("contactMethod",PROFILE.contact[lang]||d.contactDefault);
+      setText("footer","© "+new Date().getFullYear()+" "+PROFILE.name[lang]+" · "+d.footer);
+      if(updateUrl){
+        try{const url=new URL(location.href);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch{}
+      }
+    }
+    for(const button of document.querySelectorAll("[data-lang]")){
+      button.addEventListener("click",()=>render(button.dataset.lang,true));
+    }
+    render(new URLSearchParams(location.search).get("lang")||"zh");
+  </script>
+</body>
+</html>
