@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="政治學、國際關係、環境政治、環境外交與永續金融的個人學術網站。">
+  <title>個人學術網站 | Academic Portfolio</title>
+  <style>
+    :root{
+      --ink:#182c3b; --muted:#52636b; --accent:#245b50;
+      --paper:#f8f7f3; --white:#fff; --line:#dce2dd;
+      --heading:Georgia,"Noto Serif TC","PMingLiU",serif;
+      --body:system-ui,"Microsoft JhengHei","Malgun Gothic",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:8rem}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--body)}
+    a{color:var(--accent);text-underline-offset:4px}
+    button,a{touch-action:manipulation}
+    a:focus-visible,button:focus-visible{outline:3px solid #b27635;outline-offset:4px}
+    .skip{position:absolute;left:12px;top:-100px;padding:8px;background:var(--white);z-index:5}
+    .skip:focus{top:12px}
+    header{background:var(--white);border-top:4px solid var(--accent);border-bottom:1px solid var(--line)}
+    .topbar{max-width:1150px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-family:var(--heading);font-weight:700;color:var(--ink);text-decoration:none;font-size:1.12rem}
+    .languages{display:flex;gap:4px;flex-wrap:wrap}
+    .languages button{cursor:pointer;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);padding:6px 10px;font:inherit;font-size:.86rem}
+    .languages button[aria-pressed="true"]{background:#e6f0e9;color:#18483e;border-color:#c6dbd0;font-weight:700}
+    nav{max-width:1150px;margin:auto;padding:0 28px 13px;display:flex;flex-wrap:wrap;gap:8px 24px}
+    nav a{text-decoration:none;color:var(--ink);font-size:.93rem}
+    nav a:hover{text-decoration:underline;color:var(--accent)}
+    .layout{max-width:1150px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:48px;margin:auto;padding:52px 28px 64px}
+    aside{border-right:1px solid var(--line);padding-right:28px;align-self:start}
+    .portrait{display:block;width:132px;height:132px;object-fit:cover;border-radius:7px;margin-bottom:18px;background:#e0e6e2}
+    [hidden]{display:none!important}
+    .name{font-family:var(--heading);font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}
+    .alt-name{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+    .status{font-size:.93rem;color:var(--muted);margin:0 0 24px}
+    .aside-label{font-weight:700;font-size:.85rem;margin:24px 0 8px;color:var(--accent)}
+    .interests{margin:0;padding-left:19px;color:var(--muted);font-size:.92rem}
+    .quicklink{display:block;margin-top:10px;font-size:.93rem}
+    .content{min-width:0}
+    section{margin:0 0 42px;scroll-margin-top:24px}
+    .hero{padding:0 0 28px;border-bottom:1px solid var(--line)}
+    .hero h2{font:700 clamp(1.8rem,4vw,2.7rem)/1.2 var(--heading);margin:0 0 18px;letter-spacing:-.025em}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+    .action{display:inline-block;text-decoration:none;border-radius:5px;border:1px solid var(--accent);padding:8px 15px;font-size:.9rem;font-weight:650}
+    .action.primary{background:var(--accent);color:white}
+    .action.secondary{background:transparent;color:var(--accent)}
+    .section-title{font:700 1.5rem/1.4 var(--heading);margin:0 0 6px}
+    .section-desc{margin:0 0 19px;color:var(--muted);font-size:.95rem}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .item{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:18px 19px}
+    .item h3{font-size:1rem;line-height:1.45;margin:0 0 8px}
+    .item p{color:var(--muted);font-size:.91rem;margin:0}
+    .item a{display:inline-block;margin-top:8px;font-size:.9rem}
+    .plain-list{display:grid;gap:0;border-top:1px solid var(--line)}
+    .plain-list .item{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:15px 0}
+    .outreach-note{border-left:3px solid var(--accent);background:#eaf0ea;padding:12px 16px;margin:16px 0 0;color:var(--ink);font-size:.91rem}
+    .cv-list{display:grid;grid-template-columns:135px 1fr;margin:0;border-top:1px solid var(--line)}
+    .cv-list dt,.cv-list dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+    .cv-list dt{font-weight:700;font-size:.93rem;padding-right:14px}
+    .cv-list dd{color:var(--muted);font-size:.94rem}
+    .contact{padding:20px 22px;border:1px solid var(--line);background:var(--white);border-radius:7px}
+    .contact p{margin:0 0 10px}
+    .contact p:last-child{margin-bottom:0}
+    footer{background:var(--white);border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:20px 24px;font-size:.82rem}
+    @media(max-width:760px){
+      html{scroll-padding-top:1rem}
+      .topbar,nav{padding-left:18px;padding-right:18px}
+      .layout{grid-template-columns:1fr;gap:30px;padding:30px 18px 45px}
+      aside{border-right:0;border-bottom:1px solid var(--line);padding:0 0 22px}
+      .interests{display:flex;flex-wrap:wrap;gap:4px 24px;padding-left:18px}
+      .cards{grid-template-columns:1fr}
+      nav{gap:8px 17px}
+      .cv-list{grid-template-columns:100px 1fr}
+      .hero h2{font-size:2rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{
+      :root{--paper:#fff}
+      header,.actions,footer,.skip{display:none}
+      .layout{display:block;padding:0}
+      aside{border:0;padding:0;margin-bottom:24px}
+      section,.item{break-inside:avoid}
+      .item{background:white}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" id="skip" href="#main">跳至主要內容</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" id="brand" href="#about">個人學術網站</a>
+      <div class="languages" id="languages" role="group" aria-label="語言選擇">
+        <button type="button" data-lang="zh" lang="zh-Hant" aria-pressed="true">繁體中文</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+    <nav id="nav" aria-label="主要導覽"></nav>
+  </header>
+  <div class="layout">
+    <aside aria-labelledby="name">
+      <img class="portrait" id="portrait" alt="" hidden>
+      <h1 class="name" id="name"></h1>
+      <p class="alt-name" id="altName"></p>
+      <p class="status" id="status"></p>
+      <h2 class="aside-label" id="interestLabel"></h2>
+      <ul class="interests" id="interests"></ul>
+      <a class="quicklink" id="cvLink" href="#cv"></a>
+      <a class="quicklink" id="pdfLink" hidden></a>
+    </aside>
+    <main class="content" id="main">
+      <section class="hero" id="about" aria-labelledby="heroTitle">
+        <h2 id="heroTitle"></h2>
+        <p id="intro1"></p>
+        <p id="intro2"></p>
+        <div class="actions">
+          <a class="action primary" id="researchButton" href="#research"></a>
+          <a class="action secondary" id="outreachButton" href="#outreach"></a>
+        </div>
+      </section>
+      <section id="research" aria-labelledby="researchTitle">
+        <h2 class="section-title" id="researchTitle"></h2>
+        <p class="section-desc" id="researchDesc"></p>
+        <div class="cards" id="researchCards"></div>
+      </section>
+      <section id="works" aria-labelledby="worksTitle">
+        <h2 class="section-title" id="worksTitle"></h2>
+        <p class="section-desc" id="worksDesc"></p>
+        <div class="plain-list" id="worksList"></div>
+      </section>
+      <section id="outreach" aria-labelledby="outreachTitle">
+        <h2 class="section-title" id="outreachTitle"></h2>
+        <p class="section-desc" id="outreachDesc"></p>
+        <div class="cards" id="talkCards"></div>
+        <p class="outreach-note" id="outreachNote"></p>
+      </section>
+      <section id="cv" aria-labelledby="cvTitle">
+        <h2 class="section-title" id="cvTitle"></h2>
+        <p class="section-desc" id="cvDesc"></p>
+        <dl class="cv-list" id="cvList"></dl>
+      </section>
+      <section id="contact" aria-labelledby="contactTitle">
+        <h2 class="section-title" id="contactTitle"></h2>
+        <div class="contact">
+          <p id="contactText"></p>
+          <p id="contactMethod"></p>
+        </div>
+      </section>
+      <noscript>本網站的語言及內容顯示需要 JavaScript。請開啟瀏覽器的 JavaScript 功能。 JavaScript is required to display the site.</noscript>
+    </main>
+  </div>
+  <footer id="footer"></footer>
+
+  <script>
+    "use strict";
+
+    // ===== 1. 修改個人資料 / EDIT YOUR PROFILE =====
+    // 使用你願意公開的姓名。不要填生日、住址、私人電話或學生資料。
+    // Fill in only information that is appropriate for public release.
+    const PROFILE = {
+      name: {
+        zh: "你的中文姓名",
+        en: "Your English Name",
+        ko: "Your English Name" // 如有正式使用的韓文姓名，可以替換。無須自創韓文姓名。
+      },
+      portrait: "", // 可留空；如需使用自己的公開照片，先上傳 photo.jpg，再填 "photo.jpg"
+      cvPdf: { zh: "", en: "", ko: "" }, // 例如 "CV_ZH.pdf"，先上傳去除私人資料的 PDF
+      contact: { zh: "", en: "", ko: "" } // 建議填適合公開的機構／教師協調管道，不填私人聯絡資訊
+    };
+
+    // ===== 2. 網站內容 / EDIT YOUR CONTENT =====
+    // 以下研究議題是方向與研究構想，演講為建議主題，不代表已完成研究或曾經受邀。
+    // 修改 works 和 cv 前，請確認資訊及成果真實，附上可公開的連結。
+    const DATA = {
+      zh: {
+        lang: "zh-Hant", site: "個人學術網站",
+        skip: "跳至主要內容", languageLabel: "語言選擇", navLabel: "主要導覽",
+        nav: ["關於我","研究方向","學術成果","教育推廣","學術履歷","聯絡"],
+        status: "碩士階段｜政治學與國際關係",
+        interestLabel: "研究興趣",
+        interests: ["政治學","國際關係","環境政治","環境外交","永續金融"],
+        cvLink: "瀏覽學術履歷", download: "下載公開版履歷（PDF）",
+        hero: "政治、環境與全球治理",
+        intro: [
+          "我的學術興趣涵蓋政治學與國際關係，關注環境議題如何影響國際合作、政策選擇與治理制度。",
+          "我希望結合環境政治、環境外交與永續金融的研究，理解全球永續轉型面臨的制度與政治挑戰，並透過教育推廣讓國際議題更容易理解。"
+        ],
+        viewResearch: "探索研究方向", viewOutreach: "了解校園講題",
+        researchTitle: "研究方向",
+        researchDesc: "以下為研究興趣與可發展的問題，尚非已完成的研究成果。",
+        research: [
+          {title:"國際關係與全球治理",desc:"國際制度如何影響國家之間的合作、競爭以及全球公共問題的解決？"},
+          {title:"環境政治",desc:"政治制度、政策參與與利益分配如何形塑氣候與環境政策？"},
+          {title:"環境外交",desc:"各國如何透過氣候談判、外交策略與國際合作推動環境治理？"},
+          {title:"永續金融",desc:"公共政策、金融監管與國際規範如何影響永續金融及綠色轉型？"}
+        ],
+        worksTitle:"學術成果",
+        worksDesc:"公開且可查證的研究成果將於完成後陸續整理。",
+        works:[
+          {title:"學位論文",desc:"待補正式題目、研究摘要與進度。",url:""},
+          {title:"研究專案與學術發表",desc:"待補實際研究報告、研討會發表及可公開的研究材料。",url:""}
+        ],
+        openWork:"查看成果",
+        outreachTitle:"教育推廣與校園演講",
+        outreachDesc:"以下為可依國中、高中課程需求調整的建議講題，並非過往演講紀錄。",
+        talks:[
+          {title:"世界為什麼需要環境外交？",desc:"從氣候變遷與國際合作認識環境外交。"},
+          {title:"國際關係其實離我們很近",desc:"透過生活中的國際新聞，理解國家、國際組織與合作。"},
+          {title:"永續發展與金融的關係",desc:"介紹永續發展、金融制度與公共政策之間的連結。"},
+          {title:"從問題意識到自主學習",desc:"練習提出研究問題、辨識資料來源與整理研究成果。"}
+        ],
+        outreachNote:"可由校方教師依公民、地理、探究或自主學習課程需求協調講座與工作坊。",
+        cvTitle:"學術履歷",cvDesc:"公開版履歷僅呈現適合公開且可查證的資料。",
+        cv:[
+          ["教育背景","碩士階段；待補學校、系所及學位資訊。"],
+          ["研究經歷","待補已參與之研究與本人負責的工作。"],
+          ["研究方法","待補實際具備的質性、量化或政策分析工具。"],
+          ["成果與活動","待補真實的發表、獎項及教育推廣紀錄。"]
+        ],
+        contactTitle:"學術交流與演講邀約",
+        contactText:"歡迎透過適當的學術或校方管道進行研究交流，並由活動主辦單位協調校園教育推廣。",
+        contactDefault:"正式公開聯絡管道尚待設定。",
+        footer:"個人學術網站"
+      },
+      en: {
+        lang:"en", site:"Academic Portfolio",
+        skip:"Skip to main content",languageLabel:"Language selection",navLabel:"Main navigation",
+        nav:["About","Research","Academic work","Outreach","CV","Contact"],
+        status:"Master’s-level studies | Political Science & International Relations",
+        interestLabel:"Research interests",
+        interests:["Political Science","International Relations","Environmental Politics","Environmental Diplomacy","Sustainable Finance"],
+        cvLink:"View curriculum vitae",download:"Download public CV (PDF)",
+        hero:"Politics, the environment, and global governance",
+        intro:[
+          "My academic interests span political science and international relations, with a focus on how environmental challenges shape cooperation, policy choices, and governance institutions.",
+          "I aim to connect environmental politics, diplomacy, and sustainable finance to better understand the political and institutional challenges of sustainability transitions, while making international affairs accessible through educational outreach."
+        ],
+        viewResearch:"Explore research",viewOutreach:"View school talk topics",
+        researchTitle:"Research interests",
+        researchDesc:"Potential research questions and areas of interest, rather than completed research findings.",
+        research:[
+          {title:"International relations and global governance",desc:"How do international institutions shape cooperation, competition, and responses to global public problems?"},
+          {title:"Environmental politics",desc:"How do political institutions, public participation, and distributional interests shape climate and environmental policy?"},
+          {title:"Environmental diplomacy",desc:"How do states pursue environmental governance through climate negotiations, diplomatic strategies, and international cooperation?"},
+          {title:"Sustainable finance",desc:"How do public policy, financial regulation, and international norms shape sustainable finance and green transitions?"}
+        ],
+        worksTitle:"Academic work",
+        worksDesc:"Verified research outputs will be listed here as they become available.",
+        works:[
+          {title:"Thesis",desc:"Official title, abstract, and status to be added.",url:""},
+          {title:"Research projects and presentations",desc:"Completed reports, conference presentations, and shareable materials to be added.",url:""}
+        ],
+        openWork:"View work",
+        outreachTitle:"Educational outreach and school talks",
+        outreachDesc:"Proposed topics adaptable to secondary-school curricula. These are not records of past invited talks.",
+        talks:[
+          {title:"Why does the world need environmental diplomacy?",desc:"Explore climate change, international cooperation, and environmental diplomacy."},
+          {title:"International relations in everyday life",desc:"Use international news to understand states, international organizations, and cooperation."},
+          {title:"Connecting sustainable development and finance",desc:"Explore links between sustainable development, financial institutions, and public policy."},
+          {title:"From research questions to independent learning",desc:"Practise developing questions, evaluating sources, and communicating research findings."}
+        ],
+        outreachNote:"School teachers can coordinate talks or workshops to fit civics, geography, inquiry-based, and independent-learning curricula.",
+        cvTitle:"Curriculum vitae",cvDesc:"A public CV containing only verified and appropriate information.",
+        cv:[
+          ["Education","Master’s-level studies; institution, programme, and degree details to be added."],
+          ["Research experience","Verified research involvement and individual contributions to be added."],
+          ["Research methods","Qualitative, quantitative, or policy analysis skills to be added once verified."],
+          ["Outputs and activities","Actual publications, awards, and outreach activities to be added."]
+        ],
+        contactTitle:"Academic exchange and school invitations",
+        contactText:"Academic exchange and educational outreach may be coordinated through appropriate institutional or school channels.",
+        contactDefault:"An official public contact channel has not yet been specified.",
+        footer:"Academic Portfolio"
+      },
+      ko: {
+        lang:"ko",site:"개인 학술 포트폴리오",
+        skip:"본문 바로가기",languageLabel:"언어 선택",navLabel:"주 메뉴",
+        nav:["소개","연구","학술 성과","교육 활동","학술 이력서","연락"],
+        status:"석사 과정 단계 | 정치학 및 국제관계",
+        interestLabel:"연구 관심 분야",
+        interests:["정치학","국제관계","환경정치","환경외교","지속가능금융"],
+        cvLink:"학술 이력서 보기",download:"공개용 이력서 다운로드 (PDF)",
+        hero:"정치, 환경 그리고 글로벌 거버넌스",
+        intro:[
+          "정치학과 국제관계에 관심이 있으며, 환경 문제가 국제 협력, 정책 선택, 거버넌스 제도에 어떤 영향을 미치는지 탐구하고자 합니다.",
+          "환경정치, 환경외교, 지속가능금융을 연계하여 지속가능한 전환의 정치적·제도적 과제를 이해하고, 교육 활동을 통해 국제 문제를 알기 쉽게 전달하고자 합니다."
+        ],
+        viewResearch:"연구 분야 보기",viewOutreach:"학교 강연 주제 보기",
+        researchTitle:"연구 관심 분야",
+        researchDesc:"다음은 연구 관심 분야와 향후 연구 질문이며, 완료된 연구 결과가 아닙니다.",
+        research:[
+          {title:"국제관계와 글로벌 거버넌스",desc:"국제 제도는 국가 간 협력과 경쟁, 글로벌 공공 문제의 해결에 어떤 영향을 미치는가?"},
+          {title:"환경정치",desc:"정치 제도, 시민 참여 및 이해관계의 분배는 기후·환경 정책을 어떻게 형성하는가?"},
+          {title:"환경외교",desc:"국가는 기후 협상, 외교 전략과 국제 협력을 통해 환경 거버넌스를 어떻게 추진하는가?"},
+          {title:"지속가능금융",desc:"공공정책, 금융 규제 및 국제 규범은 지속가능금융과 녹색 전환에 어떤 영향을 미치는가?"}
+        ],
+        worksTitle:"학술 성과",
+        worksDesc:"검증 가능한 연구 성과는 완료되는 대로 추가할 예정입니다.",
+        works:[
+          {title:"학위 논문",desc:"공식 제목, 초록 및 진행 상황을 추후 추가할 예정입니다.",url:""},
+          {title:"연구 프로젝트와 학술 발표",desc:"완료된 연구 보고서, 학술 발표 및 공개 가능한 자료를 추후 추가할 예정입니다.",url:""}
+        ],
+        openWork:"성과 보기",
+        outreachTitle:"교육 활동 및 학교 강연",
+        outreachDesc:"중·고등학교 교육과정에 맞추어 조정할 수 있는 제안 주제이며, 과거 강연 실적은 아닙니다.",
+        talks:[
+          {title:"세계는 왜 환경외교를 필요로 하는가?",desc:"기후변화와 국제 협력을 통해 환경외교를 이해합니다."},
+          {title:"우리 일상 속의 국제관계",desc:"국제 뉴스를 통해 국가, 국제기구 및 협력을 이해합니다."},
+          {title:"지속가능발전과 금융의 관계",desc:"지속가능발전, 금융 제도 및 공공정책의 연관성을 살펴봅니다."},
+          {title:"연구 질문에서 자기주도학습으로",desc:"연구 질문을 만들고 자료의 신뢰성을 평가하며 연구 결과를 정리합니다."}
+        ],
+        outreachNote:"학교 교사를 통해 사회, 지리, 탐구 및 자기주도학습 교육과정에 맞춘 강연이나 워크숍을 협의할 수 있습니다.",
+        cvTitle:"학술 이력서",cvDesc:"공개에 적합하고 확인 가능한 정보만 포함합니다.",
+        cv:[
+          ["학력","석사 과정 단계; 학교, 전공 및 학위 정보는 추후 추가합니다."],
+          ["연구 경험","실제로 참여한 연구와 담당 업무를 추후 추가합니다."],
+          ["연구 방법","실제로 갖춘 질적·양적 연구 및 정책 분석 역량을 추후 추가합니다."],
+          ["성과 및 활동","실제 학술 발표, 수상 경력 및 교육 활동을 추후 추가합니다."]
+        ],
+        contactTitle:"학술 교류 및 학교 강연 요청",
+        contactText:"적절한 학술 기관 또는 학교의 공식 경로를 통해 학술 교류와 교육 활동을 협의할 수 있습니다.",
+        contactDefault:"공식 공개 연락 경로는 아직 정해지지 않았습니다.",
+        footer:"개인 학술 포트폴리오"
+      }
+    };
+
+    // ===== 3. 顯示邏輯 / WEBSITE LOGIC =====
+    // 這一段不需要修改；它負責介面及三語切換。
+    const byId = id => document.getElementById(id);
+    const setText = (id,value) => { byId(id).textContent = value; };
+    const sectionIds = ["about","research","works","outreach","cv","contact"];
+    function node(tag,value){
+      const el = document.createElement(tag);
+      if (value !== undefined) el.textContent = value;
+      return el;
+    }
+    function safeLink(link){
+      if(!link || typeof link !== "string") return null;
+      try {
+        const target = new URL(link,location.href);
+        if (["https:","http:","file:"].includes(target.protocol)) return link;
+      } catch {}
+      return null;
+    }
+    function renderItems(id,items,linkLabel){
+      const container=byId(id);
+      container.replaceChildren();
+      for(const item of items){
+        const article=node("article");
+        article.className="item";
+        article.append(node("h3",item.title),node("p",item.desc));
+        const href=safeLink(item.url);
+        if(href){
+          const a=node("a",linkLabel);
+          a.href=href;
+          article.append(a);
+        }
+        container.append(article);
+      }
+    }
+    function render(lang,updateUrl=false){
+      if(!Object.hasOwn(DATA,lang)) lang="zh";
+      const d=DATA[lang];
+      document.documentElement.lang=d.lang;
+      document.title=PROFILE.name[lang]+" | "+d.site;
+      document.querySelector('meta[name="description"]').content=d.intro[0];
+      setText("skip",d.skip);setText("brand",PROFILE.name[lang]+" · "+d.site);
+      byId("languages").setAttribute("aria-label",d.languageLabel);
+      byId("nav").setAttribute("aria-label",d.navLabel);
+      for(const button of document.querySelectorAll("[data-lang]")){
+        button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
+      }
+      const nav=byId("nav");
+      nav.replaceChildren(...d.nav.map((label,i)=>{
+        const a=node("a",label);a.href="#"+sectionIds[i];return a;
+      }));
+      setText("name",PROFILE.name[lang]);
+      const alt=lang==="zh"?PROFILE.name.en:PROFILE.name.zh;
+      setText("altName",alt===PROFILE.name[lang]?"":alt);
+      setText("status",d.status);setText("interestLabel",d.interestLabel);
+      const portrait=byId("portrait");
+      const portraitUrl=safeLink(PROFILE.portrait);
+      if(portraitUrl){portrait.src=portraitUrl;portrait.alt=PROFILE.name[lang];portrait.hidden=false}
+      else {portrait.hidden=true;portrait.removeAttribute("src")}
+      portrait.onerror=()=>{portrait.hidden=true};
+      byId("interests").replaceChildren(...d.interests.map(s=>node("li",s)));
+      setText("cvLink",d.cvLink);
+      const pdf=byId("pdfLink"),pdfUrl=safeLink(PROFILE.cvPdf[lang]);
+      if(pdfUrl){pdf.href=pdfUrl;pdf.textContent=d.download;pdf.hidden=false}
+      else{pdf.hidden=true;pdf.removeAttribute("href")}
+      setText("heroTitle",d.hero);setText("intro1",d.intro[0]);setText("intro2",d.intro[1]);
+      setText("researchButton",d.viewResearch);setText("outreachButton",d.viewOutreach);
+      setText("researchTitle",d.researchTitle);setText("researchDesc",d.researchDesc);
+      renderItems("researchCards",d.research,d.openWork);
+      setText("worksTitle",d.worksTitle);setText("worksDesc",d.worksDesc);
+      renderItems("worksList",d.works,d.openWork);
+      setText("outreachTitle",d.outreachTitle);setText("outreachDesc",d.outreachDesc);
+      renderItems("talkCards",d.talks,d.openWork);setText("outreachNote",d.outreachNote);
+      setText("cvTitle",d.cvTitle);setText("cvDesc",d.cvDesc);
+      const cvList=byId("cvList");cvList.replaceChildren();
+      for(const [label,value] of d.cv){cvList.append(node("dt",label),node("dd",value))}
+      setText("contactTitle",d.contactTitle);setText("contactText",d.contactText);
+      setText("contactMethod",PROFILE.contact[lang]||d.contactDefault);
+      setText("footer","© "+new Date().getFullYear()+" "+PROFILE.name[lang]+" · "+d.footer);
+      if(updateUrl){
+        try{const url=new URL(location.href);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch{}
+      }
+    }
+    for(const button of document.querySelectorAll("[data-lang]")){
+      button.addEventListener("click",()=>render(button.dataset.lang,true));
+    }
+    render(new URLSearchParams(location.search).get("lang")||"zh");
+  </script>
+</body>
+</html>
