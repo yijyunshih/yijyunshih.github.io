@@ -31,7 +31,8 @@
     nav a:hover{text-decoration:underline;color:var(--accent)}
     .layout{max-width:1150px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:48px;margin:auto;padding:52px 28px 64px}
     aside{border-right:1px solid var(--line);padding-right:28px;align-self:start}
-    .portrait{display:block;width:132px;height:132px;object-fit:cover;border-radius:7px;margin-bottom:18px;background:#e0e6e2}
+    .portrait{display:block;width:min(100%,190px);height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:7px;margin-bottom:20px;background:#e0e6e2;border:1px solid var(--line)}
+    @media(max-width:760px){.portrait{width:min(100%,154px)}}
     [hidden]{display:none!important}
     .name{font-family:var(--heading);font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}
     .alt-name{margin:0 0 12px;color:var(--muted);font-size:.95rem}
@@ -184,7 +185,7 @@
   </header>
   <div class="layout">
     <aside aria-labelledby="name">
-      <img class="portrait" id="portrait" alt="" hidden>
+      <img class="portrait" id="portrait" width="400" height="400" alt="" hidden>
       <h1 class="name" id="name"></h1>
       <p class="alt-name" id="altName"></p>
       <p class="status" id="status"></p>
@@ -325,7 +326,8 @@
         en: "SHIH YI JYUN",
         ko: "스이쥔" // 如有正式使用的韓文姓名，可以替換。無須自創韓文姓名。
       },
-      portrait: "photo.jpg", // 可留空；如需使用自己的公開照片，先上傳 photo.jpg，再填 "photo.jpg"
+      // 原始 WebP 已嵌入檔案。若要更換，可填入其他已公開的相對檔名（如 "photo.jpg"）或留空。
+      portrait: "data:image/webp;base64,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",
       cvPdf: { zh: "", en: "", ko: "" }, // 例如 "CV_ZH.pdf"，先上傳去除私人資料的 PDF
       contact: { zh: "", en: "", ko: "" } // 建議填適合公開的機構／教師協調管道，不填私人聯絡資訊
     };
@@ -715,6 +717,26 @@
     "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
   },
   {
+    "kind": "journal",
+    "date": "2025",
+    "authors": [
+      "林木興",
+      "施怡君",
+      "周桂田"
+    ],
+    "title": "臺灣永續治理法制建構初探－永續資訊揭露及其法律轉型",
+    "venue": "全國律師月刊",
+    "detail": "27(8), 5–15",
+    "url": "https://www.twba.org.tw/upload/article/20230815/603d9e9906404ae09d012775c6f82000/603d9e9906404ae09d012775c6f82000.pdf",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "",
+    "originalPublicationYear": "2023",
+    "yearProvisional": true
+  },
+  {
     "kind": "article",
     "date": "2024-12-20",
     "authors": [
@@ -988,24 +1010,6 @@
     "url": "",
     "role": "",
     "presentation": "online",
-    "language": "zh",
-    "englishTitle": "",
-    "venueEn": ""
-  },
-  {
-    "kind": "journal",
-    "date": "2023",
-    "authors": [
-      "林木興",
-      "施怡君",
-      "周桂田"
-    ],
-    "title": "臺灣永續治理法制建構初探－永續資訊揭露及其法律轉型",
-    "venue": "全國律師月刊",
-    "detail": "27(8), 5–15",
-    "url": "https://www.twba.org.tw/upload/article/20230815/603d9e9906404ae09d012775c6f82000/603d9e9906404ae09d012775c6f82000.pdf",
-    "role": "",
-    "presentation": "",
     "language": "zh",
     "englishTitle": "",
     "venueEn": ""
@@ -1312,21 +1316,21 @@
       zh:{
         categories:{all:"全部",journal:"期刊論文",conference:"研討會論文",report:"研究報告",article:"專題文章",media:"媒體報導",talk:"演講紀錄"},
         desc:"期刊論文、研討會發表、研究報告、專題文章及公共參與紀錄。",categoryLabel:"成果分類",yearLabel:"年份",allYears:"全部年份",
-        annualTitle:"歷年學術成果統計",annualTotal:"筆紀錄",annualNote:"依完整成果清單統計，包含媒體刊登及演講；點選年度可查看該年所有成果。",annualRow:(year,total)=>`${year} 年，共 ${total} 筆`,
+        annualTitle:"歷年學術成果統計",annualTotal:"筆紀錄",annualNote:"依目前清單收錄年度統計（含暫列年份、媒體刊登及演講）；點選年度可查看該年所有成果。",provisionalYearNote:"暫列 2025 年；官方原刊載於 2023 年 8 月，2025 年版本待確認。",annualRow:(year,total)=>`${year} 年，共 ${total} 筆`,
         count:(n,total)=>`顯示 ${n} / ${total} 筆紀錄`,empty:"此分類及年份暫無紀錄，請調整篩選條件。",
         roles:{first:"第一作者",corresponding:"通訊作者"},formats:{oral:"口頭發表",podcast:"廣播／Podcast",online:"線上講座"},open:"閱讀原文",doi:"DOI",original:"原文題名"
       },
       en:{
         categories:{all:"All",journal:"Journal Articles",conference:"Conference Papers",report:"Research Reports",article:"Research & Commentary",media:"Media Coverage",talk:"Invited Talks & Presentations"},
         desc:"Journal articles, conference papers, research reports, public-facing writing, media coverage and talks. Bibliographic titles and bylines retain the original publication language.",categoryLabel:"Publication type",yearLabel:"Year",allYears:"All years",
-        annualTitle:"Academic outputs by year",annualTotal:"records",annualNote:"Counts include all listed records, including media coverage and talks. Select a year to view all its records.",annualRow:(year,total)=>`${year}, ${total} records`,
+        annualTitle:"Academic outputs by year",annualTotal:"records",annualNote:"Counts follow the listed years, including provisional years, media coverage and talks. Select a year to view all its records.",provisionalYearNote:"Provisionally listed under 2025. The original publication dates to August 2023; a 2025 version remains unverified.",annualRow:(year,total)=>`${year}, ${total} records`,
         count:(n,total)=>`${n} of ${total} records`,empty:"No records match these filters. Try another category or year.",
         roles:{first:"First author",corresponding:"Corresponding author"},formats:{oral:"Oral presentation",podcast:"Radio / Podcast",online:"Online lecture"},open:"Read original",doi:"DOI",original:"Original title"
       },
       ko:{
         categories:{all:"전체",journal:"학술지 논문",conference:"학술대회 발표",report:"연구보고서",article:"연구·정책 기고",media:"언론 보도",talk:"초청 강연 및 발표"},
         desc:"학술지 논문, 학술대회 발표, 연구보고서, 정책 기고, 언론 보도 및 강연 기록입니다. 제목과 저자명은 원문 표기를 유지합니다.",categoryLabel:"성과 유형",yearLabel:"연도",allYears:"전체 연도",
-        annualTitle:"연도별 학술 성과",annualTotal:"건",annualNote:"언론 보도 및 강연을 포함한 전체 기록 기준입니다. 연도를 선택하면 해당 연도의 모든 기록을 볼 수 있습니다.",annualRow:(year,total)=>`${year}년, 총 ${total}건`,
+        annualTitle:"연도별 학술 성과",annualTotal:"건",annualNote:"잠정 분류 연도, 언론 보도 및 강연을 포함한 전체 기록 기준입니다. 연도를 선택하면 해당 연도의 모든 기록을 볼 수 있습니다.",provisionalYearNote:"2025년 항목으로 잠정 분류했습니다. 최초 게재 시점은 2023년 8월이며, 2025년 판본은 확인이 필요합니다.",annualRow:(year,total)=>`${year}년, 총 ${total}건`,
         count:(n,total)=>`전체 ${total}건 중 ${n}건`,empty:"해당 조건의 기록이 없습니다. 유형 또는 연도를 변경해 주세요.",
         roles:{first:"제1저자",corresponding:"교신저자"},formats:{oral:"구두 발표",podcast:"라디오 / 팟캐스트",online:"온라인 강연"},open:"원문 보기",doi:"DOI",original:"원문 제목"
       }
@@ -1407,7 +1411,8 @@
             if(i>0) byline.append(document.createTextNode(item.language==="zh"?"、":i===item.authors.length-1?(i===1?" and ":", and "):", "));
             byline.append(author==="施怡君"||author==="Yi-Jyun Shih"?node("strong",author):document.createTextNode(author))
           }
-          byline.append(document.createTextNode(item.language==="zh"?"（"+y+"）":" ("+y+")"));
+          const citationYear=item.originalPublicationYear||y;
+          byline.append(document.createTextNode(item.language==="zh"?"（"+citationYear+"）":" ("+citationYear+")"));
           article.append(byline);
         }
         const meta=node("p");meta.className="publication-meta";
@@ -1418,6 +1423,7 @@
           meta.append(document.createTextNode(v))
         }
         if(meta.childNodes.length) article.append(meta);
+        if(item.yearProvisional){const note=node("p",ui.provisionalYearNote);note.className="publication-original";article.append(note);}
         const badges=node("div");badges.className="publication-badges";
         const labels=[workState.category==="all"?ui.categories[item.kind]:"",item.role?ui.roles[item.role]:"",item.presentation?ui.formats[item.presentation]:""].filter(Boolean);
         for(const label of labels){const tag=node("span",label);tag.className="publication-tag";badges.append(tag)}
@@ -1526,7 +1532,7 @@
       setText("altName",alt===PROFILE.name[lang]?"":alt);
       setText("status",d.status);setText("interestLabel",d.interestLabel);
       const portrait=byId("portrait");
-      const portraitUrl=safeLink(PROFILE.portrait);
+      const portraitUrl=/^data:image\/(?:webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(PROFILE.portrait)?PROFILE.portrait:safeLink(PROFILE.portrait);
       if(portraitUrl){portrait.src=portraitUrl;portrait.alt=PROFILE.name[lang];portrait.hidden=false}
       else {portrait.hidden=true;portrait.removeAttribute("src")}
       portrait.onerror=()=>{portrait.hidden=true};
