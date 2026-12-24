@@ -87,19 +87,85 @@
       .item{background:white}
     }
 
+    /* Bibliography */
+    /* Compact, single-color annual column chart. */
+    .annual-stats{--annual-height:224px;margin:0 0 22px;padding:24px 24px 20px;background:#fff;border:1px solid #d8e0d9;border-radius:10px;box-shadow:0 4px 18px #253e3410}
+    .annual-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 26px}
+    .annual-heading h3{font:700 1.18rem/1.35 var(--heading);color:var(--ink);margin:0}
+    .annual-total{font-variant-numeric:tabular-nums;display:inline-flex;align-items:baseline;gap:5px;color:var(--accent);font-size:.83rem;font-weight:550;white-space:nowrap}
+    .annual-total strong{font:700 1.7rem/1 var(--heading)}
+    .annual-scroll{overflow-x:auto;padding:26px 4px 4px 0;margin-top:-8px}
+    .annual-plot{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;min-width:calc(var(--annual-years,6)*38px + 34px)}
+    .annual-axis{height:var(--annual-height);position:relative;pointer-events:none}
+    .annual-tick{position:absolute;right:0;color:#75847e;font-size:.72rem;line-height:1;transform:translateY(50%);font-variant-numeric:tabular-nums}
+    .annual-graph{min-width:0;position:relative}
+    .annual-grid{height:var(--annual-height);position:absolute;inset:0 0 auto;pointer-events:none}
+    .annual-gridline{position:absolute;left:0;right:0;border-top:1px dashed #e3e9e4}
+    .annual-gridline:last-child{border-top:1px solid #b9c8bf}
+    .annual-chart{position:relative;display:grid;grid-template-columns:repeat(var(--annual-years,6),minmax(0,1fr));gap:4px;align-items:end}
+    .annual-row{display:grid;grid-template-rows:var(--annual-height) 29px;grid-template-columns:minmax(0,1fr);align-items:end;justify-items:center;width:100%;min-width:0;padding:0;border-radius:5px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:background-color .16s ease}
+    .annual-row:hover,.annual-row[aria-pressed="true"]{background:#e8f0e98c}
+    .annual-row:focus-visible{outline-offset:2px}
+    .annual-year{font-size:.83rem;font-weight:650;line-height:1.4;color:#51645a;font-variant-numeric:tabular-nums;align-self:end;padding-bottom:3px}
+    .annual-number{position:absolute;bottom:calc(var(--annual-bar-height) + 7px);left:0;right:0;font-family:var(--heading);font-size:1.02rem;font-weight:700;color:#23483c;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+    .annual-track{height:100%;width:min(72%,50px);position:relative;display:block}
+    .annual-bar{position:absolute;bottom:0;left:0;right:0;height:var(--annual-bar-height);background:var(--accent);border-radius:5px 5px 1px 1px;box-shadow:0 2px 5px #304a4014}
+    .annual-note{font-size:.76rem;color:#66786e;margin:17px 0 0;padding-top:12px;border-top:1px solid #e4e9e3;line-height:1.6}
+    @media(max-width:760px){.annual-stats{--annual-height:194px;padding:17px 13px 14px}.annual-heading{gap:7px}.annual-heading h3{font-size:1.07rem}.annual-total strong{font-size:1.42rem}.annual-chart{gap:2px}.annual-year{font-size:.73rem}}
+    @media(prefers-reduced-motion:reduce){.annual-row{transition:none}}
+    @media print{.annual-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}.annual-stats{break-inside:avoid;box-shadow:none}}
+    .publication-controls{margin:0 0 22px;padding:16px 17px;background:var(--white);border:1px solid var(--line);border-radius:7px}
+    .publication-tabs{display:flex;flex-wrap:wrap;gap:7px}
+    .publication-tabs button{border:1px solid #cbd8d0;background:transparent;color:var(--ink);border-radius:5px;cursor:pointer;font:inherit;font-size:.84rem;line-height:1.35;padding:8px 11px}
+    .publication-tabs button:hover{background:#edf2ed}
+    .publication-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}
+    .publication-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .publication-filter label{font-size:.88rem;font-weight:650}
+    .publication-filter select{font:inherit;font-size:.88rem;padding:6px 26px 6px 10px;border:1px solid #b9c8bf;border-radius:5px;color:var(--ink);background:var(--white)}
+    .publication-filter select:focus-visible{outline:3px solid #b27635;outline-offset:3px}
+    .work-count{font-size:.83rem;color:var(--muted);margin:0 0 0 auto}
+    .publication-year{font:700 1.3rem/1.4 var(--heading);margin:25px 0 10px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:8px}
+    .publication-entry{padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+    .publication-entry h4{margin:0 0 7px;font-size:1rem;line-height:1.5}
+    .publication-entry h4 a{color:var(--ink);text-decoration-color:#8aa497;text-decoration-thickness:1px}
+    .publication-entry h4 a:hover{color:var(--accent);text-decoration-thickness:2px}
+    .publication-authors,.publication-meta,.publication-original{font-size:.91rem;margin:4px 0;color:var(--muted)}
+    .publication-authors strong{color:var(--ink);font-weight:700}
+    .publication-original{font-size:.86rem}
+    .publication-badges{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:9px}
+    .publication-tag{font-size:.76rem;line-height:1.4;background:#e8f0e9;border-radius:4px;color:#245b50;font-weight:650;padding:3px 8px}
+    .publication-link{font-size:.84rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:2px}
+    .publication-empty{font-size:.94rem;color:var(--muted);padding:24px 14px;border:1px solid var(--line);border-radius:5px;background:var(--white)}
+    @media(max-width:760px){.publication-controls{padding:12px}.publication-tabs button{font-size:.82rem;padding:7px 9px}.publication-filter{gap:8px}.work-count{margin-left:0}}
+    @media print{.publication-controls{display:none}.publication-entry{break-inside:avoid}#works{break-inside:auto}}
+
     /* Climate education — inherits the academic site's palette and responsive grids. */
     .climate-intro{margin:16px 0 0;padding:22px 24px;background:#eaf0ea;border:1px solid #d0dfd4;border-radius:7px}
-    .climate-intro h3{font:700 clamp(1.2rem,2.4vw,1.65rem)/1.35 var(--heading);color:var(--accent);margin:0 0 12px}
     .climate-intro p{font-size:.95rem;margin:0 0 10px;color:var(--muted)}
     .climate-intro p:last-child{margin-bottom:0}
     .outreach-group{margin-top:26px}
     .outreach-heading{font-size:1.1rem;margin:0 0 12px;line-height:1.4;color:var(--ink)}
     #outreach .item h4{font-size:1rem;line-height:1.5;margin:0 0 8px}
     #outreach .item .talk-audience{display:inline-block;font-weight:650;font-size:.78rem;color:var(--accent);background:#e8f0e9;border-radius:4px;padding:2px 7px;margin:0 0 9px}
-    #outreach .resource-list{margin-top:12px}
-    .climate-small-note{margin:12px 0 0;font-size:.83rem;color:var(--muted)}
-    .climate-materials{font-size:.94rem;color:var(--muted);margin:0}
-    .climate-planning{margin-top:14px}
+    .outreach-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+    .outreach-subnav a{font-size:.9rem;text-decoration:none;border:1px solid #cbd8d0;background:var(--white);border-radius:5px;padding:6px 12px}
+    .outreach-subnav a:hover{text-decoration:underline;background:#e8f0e9}
+    .outreach-group{scroll-margin-top:24px}
+    .outreach-group .item p+p{margin-top:8px}
+    .outreach-form{padding:20px;background:var(--white);border:1px solid var(--line);border-radius:7px}
+    .outreach-form fieldset{border:0;padding:0;margin:0;min-width:0}
+    .outreach-form legend{font-weight:700;margin-bottom:14px;color:var(--ink)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .form-grid label{display:grid;gap:5px;font-size:.9rem;color:var(--ink);font-weight:600}
+    .form-grid label.wide{grid-column:1/-1}
+    .form-grid input,.form-grid select,.form-grid textarea{width:100%;min-width:0;border:1px solid #cbd8d0;border-radius:5px;background:#f8f9f7;padding:9px 10px;color:var(--muted);font:inherit;font-weight:400}
+    .form-grid :disabled{opacity:1;cursor:not-allowed}
+    .preview-button{border:1px solid #cbd8d0;background:#e8ece8;color:#52636b;padding:9px 16px;border-radius:5px;font:inherit;font-size:.9rem;cursor:not-allowed;margin-top:15px}
+    .faq-list{border-top:1px solid var(--line)}
+    .faq-list details{border-bottom:1px solid var(--line);padding:13px 0}
+    .faq-list summary{cursor:pointer;font-weight:650;font-size:.95rem;color:var(--ink)}
+    .faq-list details p{margin:8px 0 2px 20px;font-size:.92rem;color:var(--muted)}
+    @media(max-width:760px){.form-grid{grid-template-columns:1fr}.outreach-form{padding:16px}}
     @media(max-width:760px){.climate-intro{padding:17px 18px}}
   </style>
 </head>
@@ -144,36 +210,88 @@
       <section id="works" aria-labelledby="worksTitle">
         <h2 class="section-title" id="worksTitle"></h2>
         <p class="section-desc" id="worksDesc"></p>
-        <div class="plain-list" id="worksList"></div>
-      </section>
-      <section id="outreach" aria-labelledby="outreachTitle">
-        <h2 class="section-title" id="outreachTitle"></h2>
-        <div class="climate-intro">
-          <h3 id="outreachLead"></h3>
-          <div id="outreachIntro"></div>
+        <figure class="annual-stats" id="annualStats" aria-labelledby="annualTitle">
+          <figcaption class="annual-heading"><h3 id="annualTitle"></h3><span class="annual-total" id="annualTotal"></span></figcaption>
+          <div class="annual-scroll">
+            <div class="annual-plot" id="annualPlot">
+              <div class="annual-axis" id="annualAxis" aria-hidden="true"></div>
+              <div class="annual-graph">
+                <div class="annual-grid" id="annualGrid" aria-hidden="true"></div>
+                <div class="annual-chart" id="annualChart" role="group"></div>
+              </div>
+            </div>
+          </div>
+          <p class="annual-note" id="annualNote"></p>
+        </figure>
+        <div class="publication-controls">
+          <div class="publication-tabs" id="workCategories" role="group"></div>
+          <div class="publication-filter">
+            <label for="workYear" id="workYearLabel"></label>
+            <select id="workYear"></select>
+            <p class="work-count" id="workCount" role="status" aria-live="polite"></p>
+          </div>
         </div>
-        <p class="outreach-note climate-planning" id="outreachDesc"></p>
-        <div class="outreach-group">
-          <h3 class="outreach-heading" id="talkTitle"></h3>
+        <div id="worksList" class="publication-list"></div>
+      </section>
+      <section id="outreach" aria-labelledby="outreachTitle" lang="zh-Hant">
+        <h2 class="section-title" id="outreachTitle">氣候變遷教育與公共參與</h2>
+        <p class="section-desc" lang="en">Climate Education &amp; Public Engagement</p>
+        <div class="outreach-subnav" aria-label="教育推廣導覽">
+          <a href="#lecture-intro">校園講座介紹</a>
+          <a href="#lecture-topics">講座主題</a>
+          <a href="#lecture-request">演講邀約</a>
+          <a href="#lecture-faq">常見問題</a>
+        </div>
+        <div class="outreach-group" id="lecture-intro">
+          <h3 class="outreach-heading">校園講座介紹</h3>
+          <div class="climate-intro">
+            <h4 style="font-size:1.25rem;margin:0 0 10px;color:var(--accent)">讓氣候教育走進校園</h4>
+            <p>氣候變遷不僅是環境與科學議題，也涉及政治制度、公共政策、經濟發展、國際合作及社會公平。</p>
+            <p>以政治學、國際關係及氣候能源政策為基礎，透過國際比較案例、生活議題與情境討論，協助學生理解氣候變遷背後的政治、經濟與社會脈絡，培養氣候素養、批判思考與全球公民素養。</p>
+          </div>
+          <div class="cards" style="margin-top:13px">
+            <article class="item"><h4>適合對象</h4><p>國中、高中職學生及教育推廣機構；內容可依學生程度與課程目標規劃。</p></article>
+            <article class="item"><h4>講座形式（規劃中）</h4><p>50 分鐘單節專題講座或 100 分鐘雙節互動工作坊，亦可依課程需求討論。</p></article>
+          </div>
+        </div>
+        <div class="outreach-group" id="lecture-topics">
+          <h3 class="outreach-heading">講座主題</h3>
+          <p class="section-desc">以下為規劃中的講題，實際內容與開放時間尚未確定。</p>
           <div class="cards" id="talkCards"></div>
         </div>
-        <div class="outreach-group">
-          <h3 class="outreach-heading" id="formatTitle"></h3>
-          <div class="cards" id="formatCards"></div>
+        <div class="outreach-group" id="lecture-request">
+          <h3 class="outreach-heading">演講邀約</h3>
+          <p class="section-desc">未來由學校教師或行政承辦人透過正式機構管道提出邀約，並就活動對象、時間、講題與教學目標進行討論。</p>
+          <div class="outreach-note" id="requestStatus" role="status">目前尚未開放申請，以下為邀約表單預覽。</div>
+          <a class="action primary" id="requestFormLink" href="#" hidden style="margin-top:14px" target="_blank" rel="noopener noreferrer">填寫校園講座申請表</a>
+          <div class="outreach-form" id="requestPreview" style="margin-top:14px" aria-label="校園講座申請表預覽">
+            <fieldset disabled>
+              <legend>校園氣候教育講座申請表（預覽）</legend>
+              <div class="form-grid">
+                <label>學校／機構名稱<input type="text" placeholder="學校或機構全名"></label>
+                <label>承辦單位<input type="text" placeholder="如教務處、公民科"></label>
+                <label>承辦人職稱<input type="text" placeholder="如教師、組長"></label>
+                <label>公務聯絡信箱<input type="email" placeholder="學校或機構電子郵件"></label>
+                <label>講座對象<select><option>請選擇</option><option>國中學生</option><option>高中職學生</option><option>大專院校學生</option><option>教師及教育工作者</option><option>其他</option></select></label>
+                <label>預計參與人數<input type="number" min="1" placeholder="預估人數"></label>
+                <label>期望辦理日期<input type="date"></label>
+                <label>預計講座時間<select><option>請選擇</option><option>50 分鐘（單節課程）</option><option>90 分鐘</option><option>100 分鐘（雙節課程）</option><option>120 分鐘</option><option>另行討論</option></select></label>
+                <label>講座辦理方式<select><option>請選擇</option><option>實體講座</option><option>線上講座</option></select></label>
+                <label class="wide">期望講座內容與學習目標<textarea rows="3" placeholder="希望探討的議題、課程目標與學習需求"></textarea></label>
+                <label class="wide">其他補充事項<textarea rows="2" placeholder="活動安排或其他需求"></textarea></label>
+              </div>
+              <button type="button" class="preview-button" disabled>尚未開放申請</button>
+            </fieldset>
+          </div>
         </div>
-        <div class="outreach-group">
-          <h3 class="outreach-heading" id="resourcesTitle"></h3>
-          <p class="section-desc" id="resourcesDesc"></p>
-          <div class="plain-list" id="resourceList"></div>
-          <p class="climate-small-note" id="licenseNote"></p>
-        </div>
-        <div class="outreach-group">
-          <h3 class="outreach-heading" id="materialsTitle"></h3>
-          <p class="climate-materials" id="materialsText"></p>
-        </div>
-        <p class="outreach-note" id="outreachNote"></p>
-        <div class="actions">
-          <a class="action secondary" id="outreachContact" href="#contact"></a>
+        <div class="outreach-group" id="lecture-faq">
+          <h3 class="outreach-heading">常見問題</h3>
+          <div class="faq-list">
+            <details><summary>哪些單位可以提出邀約？</summary><p>未來原則上由國中、高中職、大專院校或教育機構的教師及行政承辦人透過正式校方管道提出申請。</p></details>
+            <details><summary>講座時間及形式如何安排？</summary><p>暫規劃單節專題講座及雙節互動工作坊，實際時長、實體或線上形式將依活動需求討論。</p></details>
+            <details><summary>可以依課程需求調整講題嗎？</summary><p>可於正式邀約時說明學生程度、課程背景與希望探討的議題，作為講座規劃的參考。</p></details>
+            <details><summary>是否收費？如何確認邀約？</summary><p>費用及相關行政安排尚未確定，待正式開放後依活動需求確認。提出申請不代表活動已敲定。</p></details>
+          </div>
         </div>
       </section>
       <section id="cv" aria-labelledby="cvTitle">
@@ -199,25 +317,27 @@
     // ===== 1. 修改個人資料 / EDIT YOUR PROFILE =====
     // 使用你願意公開的姓名。不要填生日、住址、私人電話或學生資料。
     // Fill in only information that is appropriate for public release.
+    // 正式開放邀約前保持空白；日後可填入經確認且適合公開的 HTTPS 申請表單網址。
+    const OUTREACH_FORM_URL = "";
     const PROFILE = {
       name: {
         zh: "施怡君",
         en: "SHIH YI JYUN",
         ko: "스이쥔" // 如有正式使用的韓文姓名，可以替換。無須自創韓文姓名。
       },
-      portrait: "photo.jpg", // 可留空；如需使用自己的公開照片，先上傳 photo.jpg，再填 "photo.jpg"
+      portrait: "", // 可留空；如需使用自己的公開照片，先上傳 photo.jpg，再填 "photo.jpg"
       cvPdf: { zh: "", en: "", ko: "" }, // 例如 "CV_ZH.pdf"，先上傳去除私人資料的 PDF
       contact: { zh: "", en: "", ko: "" } // 建議填適合公開的機構／教師協調管道，不填私人聯絡資訊
     };
 
     // ===== 2. 網站內容 / EDIT YOUR CONTENT =====
-    // 研究方向、精選成果與學術經歷依照已提供的資料整理；演講為建議主題，非過往演講紀錄。
-    // 修改 works 和 cv 前，請確認資訊及成果真實，附上可公開的連結。
+    // 研究方向、成果及學術經歷依照已提供的資料整理；演講為建議主題，非過往演講紀錄。
+    // 修改 PUBLICATIONS 和 cv 前，請確認資訊及成果真實，附上可公開的連結。
     const DATA = {
       zh: {
         lang: "zh-Hant", site: "個人學術網站",
         skip: "跳至主要內容", languageLabel: "語言選擇", navLabel: "主要導覽",
-        nav: ["關於我", "研究領域", "研究成果", "教育推廣", "學術履歷", "聯絡"],
+        nav: ["關於我", "研究方向", "學術成果", "教育推廣", "學術履歷", "聯絡"],
         status:"資深助理研究員｜國立臺灣大學風險社會與政策研究中心",
         interestLabel: "研究興趣",
         interests:["政治學與國際關係", "環境治理與外交", "再生能源治理", "碳定價", "永續金融"],
@@ -227,32 +347,19 @@
           "我目前任職於國立臺灣大學風險社會與政策研究中心，擔任資深助理研究員，於國立中山大學政治學研究所取得碩士學位，並曾赴韓國國立釜慶大學（Pukyong National University）進行交換學生研修。",
           "以政治學與國際關係為學術訓練基礎，我的研究主要探討制度安排、公共政策與利害關係人互動如何形塑東亞氣候與能源轉型，並以再生能源治理、碳定價及永續金融為核心研究專長。研究領域涵蓋能源與氣候政策、環境治理與外交、產業去碳轉型及永續金融分類法，特別關注亞洲地區的政策發展，以及臺灣與韓國的比較研究。",
           "透過比較制度分析、法規與政策文件分析，以及利害關係人訪談等實證研究方法，我探討不同政治經濟與制度脈絡下，氣候政策目標如何轉化為具可行性的治理機制與實際轉型決策。",
-          "研究成果曾發表於《Issues & Studies》、《Journal of Asian Public Policy》及《Sustainability》等同儕審查學術期刊。除學術研究外，我亦積極參與政策分析、國際學術交流、公共知識傳播與教育推廣，致力於促進學術研究、公共政策與社會實踐之間的對話，深化社會對氣候治理與永續轉型議題的理解。"
+          "研究成果曾發表於《問題與研究》、《Journal of Asian Public Policy》及《Sustainability》等同儕審查學術期刊。除學術研究外，我亦積極參與政策分析、國際學術交流、公共知識傳播與教育推廣，致力於促進學術研究、公共政策與社會實踐之間的對話，深化社會對氣候治理與永續轉型議題的理解。"
         ],
+        viewResearch: "探索研究方向", viewOutreach:"了解校園講座",
         researchTitle: "研究方向",
-        researchDesc:"以比較制度分析與公共政策視角，探討東亞永續轉型的治理問題。",
+        researchDesc:"以比較制度分析與公共政策視角，探討東亞永續轉型的政治與治理問題。",
         research:[
           {"title": "再生能源治理", "desc": "離岸風電、漁業協調、利害關係人參與與利益共享制度。"},
           {"title": "碳定價與產業去碳轉型", "desc": "發展型國家的碳市場、碳定價機制及產業轉型的制度與政策挑戰。"},
           {"title": "永續金融", "desc": "亞洲永續金融分類法、金融監管、氣候政策與產業轉型。"},
           {"title": "環境政治、外交與治理", "desc": "東亞比較氣候政策、國際合作、中央地方治理與環境外交。"}
         ],
-        worksTitle:"研究成果",
-        worksDesc:"精選同儕審查期刊論文。",
-        works:[
-          {"title": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea.", "desc": "Issues & Studies｜2024", "url": ""},
-          {"title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea.", "desc": "Journal of Asian Public Policy｜2026｜第一作者", "url": ""},
-          {"title": "The Predicament of Carbon Pricing Under Developmental States.", "desc": "Sustainability｜2026", "url": ""}
-        ],
+        worksTitle:"學術成果",
         openWork:"查看成果",
-        outreachTitle:"氣候變遷教育與校園巡迴講座",
-        outreachLead:"氣候未來：從校園走向世界",
-        outreachIntro:[
-          "氣候變遷不僅是環境與科學議題，也涉及政治制度、公共政策、經濟發展、國際合作及社會公平。",
-          "基於政治學、國際關係與氣候能源政策的研究背景，我希望將學術研究與國際氣候治理知識帶入國高中課堂，透過國際比較案例、情境討論與探究式學習，培養學生的氣候素養、批判思考及公民參與能力。"
-        ],
-        outreachDesc:"課程與自編教材目前正規劃開發中；以下為擬議講題，並非已開辦的課程或過往演講紀錄。",
-        talkTitle:"校園講座主題",
         talks:[
           {"title": "氣候變遷與我們的未來", "meta": "國中・高中", "desc": "從氣候科學、極端天氣與日常生活出發，建立基礎氣候素養。"},
           {"title": "一度電從哪裡來？能源轉型與社會", "meta": "國中・高中", "desc": "認識發電結構、再生能源與能源安全，討論能源轉型中的政策選擇。"},
@@ -262,26 +369,6 @@
           {"title": "氣候正義：每個人面對的氣候危機都一樣嗎？", "meta": "國中・高中", "desc": "探討世代、地區、產業與不同群體所面對的氣候風險。"},
           {"title": "如果我是市長：打造淨零城市", "meta": "國中・高中", "desc": "透過情境討論與政策設計，思考交通、能源與地方氣候治理。"}
         ],
-        formatTitle:"規劃中的講座形式",
-        formats:[
-          {"title": "45-50 分鐘｜單節講座", "desc": "氣候素養、主題案例、互動提問與重點反思。"},
-          {"title": "90-100 分鐘｜雙節工作坊", "desc": "主題講解、小組討論、模擬談判或政策設計及成果交流。"}
-        ],
-        resourcesTitle:"韓國氣候教育參考資源",
-        resourcesDesc:"供教師與教材開發參考；各連結通往原始機構，並非本站自編教材。",
-        resources:[
-          {"title": "碳中和校園｜國中教師與學生教材", "desc": "韓國國家環境教育中心：教師手冊、學生教材與課堂 PPT。", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12585"},
-          {"title": "碳中和校園｜高中教師與學生教材", "desc": "韓國國家環境教育中心：高中分齡教學資源及 PPT。", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12586"},
-          {"title": "氣候變遷與低碳生活實踐｜中等教育 PPT", "desc": "韓國環境部、氣象廳及教育部共同發行的氣候教育簡報。", "url": "https://www.keep.go.kr/front/intro/envEduPlcyDta/bsnsOperDtaDetail.html?dtaid=3158"},
-          {"title": "大學生氣候變遷學院", "desc": "韓國國會氣候變遷論壇：氣候教育與國際氣候治理培育計畫。", "url": "https://www.climateforum.or.kr/c/activity4"},
-          {"title": "GIST 氣候變遷學院", "desc": "韓國光州科學技術院：跨領域氣候科學、能源、政策與制度課程規劃（PDF）。", "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html?file_id=41036&mode=D&no=176023#page=2"}
-        ],
-        resourceLink:"前往原始資源",
-        licenseNote:"使用教材前請查看原始頁面的授權（如 KOGL 公共著作授權）；翻譯及改編需符合相應條件。",
-        materialsTitle:"自編教材與活動紀錄",
-        materialsText:"未來將依國高中課程需求規劃簡報、教師指引、學習單及模擬活動教材。校園講座與活動紀錄將於實際辦理後更新。",
-        outreachNote:"合作規劃可由學校教師或正式教育機構依課程需求協調。適用領域包括公民、地理、跨領域探究及自主學習。",
-        outreachContact:"學術交流與校園合作",
         cvTitle:"學術履歷",cvDesc:"公開版履歷僅呈現適合公開且可查證的資料。",
         cv:[
           ["教育背景", "國立中山大學政治學研究所碩士；韓國國立釜慶大學交換學生。"],
@@ -290,15 +377,15 @@
           ["研究方法", "比較制度分析、法規與政策文件分析、利害關係人訪談、問卷調查、焦點團體及政策諮詢。"],
           ["成果與活動", "同儕審查論文、政策報告、國際學術交流及公共知識傳播。"]
         ],
-        contactTitle:"學術交流與演講邀約",
-        contactText:"歡迎透過適當的學術或校方管道進行研究交流，並由活動主辦單位協調校園教育推廣。",
+        contactTitle:"學術聯絡",
+        contactText:"歡迎透過適當的學術及機構管道進行研究交流與合作。",
         contactDefault:"正式公開聯絡管道尚待設定。",
         footer:"個人學術網站"
       },
       en: {
         lang:"en", site:"Academic Portfolio",
         skip:"Skip to main content",languageLabel:"Language selection",navLabel:"Main navigation",
-        nav:["About", "Research", "Academic work", "Climate education", "CV", "Contact"],
+        nav:["About", "Research", "Publications", "CV", "Contact"],
         status:"Senior Assistant Researcher | Risk Society and Policy Research Center, National Taiwan University",
         interestLabel:"Research interests",
         interests:["Political Science & International Relations", "Environmental Governance & Diplomacy", "Renewable Energy Governance", "Carbon Pricing", "Sustainable Finance"],
@@ -308,9 +395,9 @@
           "I am a Senior Assistant Researcher at the Risk Society and Policy Research Center (RSPRC), National Taiwan University. I hold a master’s degree in political science from National Sun Yat-sen University and previously studied as an exchange student at Pukyong National University in South Korea.",
           "Drawing on my academic training in political science and international relations, my research examines how institutions, public policy, and stakeholder relationships shape climate and energy transitions in East Asia. My core areas of expertise are renewable energy governance, carbon pricing, and sustainable finance. My broader research interests encompass energy and climate policy, environmental governance and diplomacy, industrial decarbonization, and sustainable finance taxonomies, with particular attention to policy developments across Asia and comparative research on Taiwan and South Korea.",
           "Through comparative institutional analysis, regulatory and policy document analysis, and empirical research involving stakeholder interviews, I investigate how climate policy objectives are translated into workable governance mechanisms and transition decisions across different political-economic and institutional contexts.",
-          "My peer-reviewed research has been published in Issues & Studies, the Journal of Asian Public Policy, and Sustainability. Beyond academic research, I actively engage in policy analysis, international academic exchange, public research communication, and educational outreach. I aim to foster dialogue between academic research, public policymaking, and societal practice while advancing public understanding of climate governance and sustainability transitions."
+          "My peer-reviewed research has been published in Wenti Yu Yanjiu (問題與研究), the Journal of Asian Public Policy, and Sustainability. Beyond academic research, I actively engage in policy analysis, international academic exchange, public research communication, and educational outreach. I aim to foster dialogue between academic research, public policymaking, and societal practice while advancing public understanding of climate governance and sustainability transitions."
         ],
-        viewResearch:"Explore research",viewOutreach:"Explore climate education",
+        viewResearch:"Explore research",
         researchTitle:"Research interests",
         researchDesc:"Comparative institutional analysis and public policy perspectives on sustainability transitions in East Asia.",
         research:[
@@ -319,51 +406,8 @@
           {"title": "Sustainable finance", "desc": "Asian sustainable finance taxonomies, financial regulation, climate policy, and industrial transitions."},
           {"title": "Environmental politics, diplomacy and governance", "desc": "Comparative climate policy in East Asia, international cooperation, central-local governance, and environmental diplomacy."}
         ],
-        worksTitle:"Academic work",
-        worksDesc:"Selected peer-reviewed journal articles.",
-        works:[
-          {"title": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea.", "desc": "Issues & Studies | 2024", "url": ""},
-          {"title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea.", "desc": "Journal of Asian Public Policy | 2026 | First author", "url": ""},
-          {"title": "The Predicament of Carbon Pricing Under Developmental States.", "desc": "Sustainability | 2026", "url": ""}
-        ],
+        worksTitle:"Publications & Engagement",
         openWork:"View work",
-        outreachTitle:"Climate Education & School Outreach",
-        outreachLead:"Climate Futures: From Classrooms to the World",
-        outreachIntro:[
-          "Climate change is not only an environmental and scientific issue; it also raises questions about political institutions, public policy, economic development, international cooperation, and social justice.",
-          "Drawing on political science, international relations, and climate and energy policy research, I aim to bring research and global climate governance into secondary-school classrooms. Comparative cases, scenario-based discussions, and inquiry-based learning can help students develop climate literacy, critical thinking, and civic engagement."
-        ],
-        outreachDesc:"Courses and original teaching materials are currently in development. The following topics are proposals, not records of past school lectures or confirmed offerings.",
-        talkTitle:"Proposed school talk topics",
-        talks:[
-          {"title": "Climate Change and Our Future", "meta": "Junior & senior high", "desc": "Build climate literacy through climate science, extreme weather, and everyday experiences."},
-          {"title": "Where Does Our Electricity Come From?", "meta": "Junior & senior high", "desc": "Explore electricity generation, renewable energy, energy security, and policy choices in the energy transition."},
-          {"title": "Offshore Wind, Fisheries, and the Ocean: Who Shapes Our Energy Future?", "meta": "Senior high", "desc": "Compare cases from Taiwan, Japan, and South Korea to understand stakeholder perspectives and benefit-sharing arrangements."},
-          {"title": "Climate Diplomacy: How Can the World Address Climate Change Together?", "meta": "Junior & senior high", "desc": "Explore international climate cooperation, COP, and climate negotiations from different national perspectives."},
-          {"title": "Why Does Carbon Have a Price?", "meta": "Senior high", "desc": "Understand carbon fees, taxes, and emissions trading, and discuss the effects of public policy choices."},
-          {"title": "Climate Justice: Do We All Face the Same Climate Risks?", "meta": "Junior & senior high", "desc": "Explore how climate risks differ across generations, regions, industries, and social groups."},
-          {"title": "If I Were Mayor: Designing a Net-Zero City", "meta": "Junior & senior high", "desc": "Use scenario-based discussion and policy design to explore transport, energy, and local climate governance."}
-        ],
-        formatTitle:"Proposed teaching formats",
-        formats:[
-          {"title": "50 minutes | Single-session talk", "desc": "Climate literacy, a case study, interactive questions, and reflection."},
-          {"title": "100 minutes | Two-session workshop", "desc": "Topic introduction, group discussion, a mock negotiation or policy design exercise, and sharing outcomes."}
-        ],
-        resourcesTitle:"Climate education resources from South Korea",
-        resourcesDesc:"External references for teachers and curriculum development. These are links to original institutions, not teaching materials created by this website.",
-        resources:[
-          {"title": "Carbon-neutral schools | Middle-school materials", "desc": "Korea National Environmental Education Center: teacher and student materials and classroom presentations.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12585"},
-          {"title": "Carbon-neutral schools | High-school materials", "desc": "Korea National Environmental Education Center: age-appropriate high-school resources and presentations.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12586"},
-          {"title": "Climate change and low-carbon living | Secondary-school presentations", "desc": "Jointly issued by the Korean environment, meteorological, and education authorities.", "url": "https://www.keep.go.kr/front/intro/envEduPlcyDta/bsnsOperDtaDetail.html?dtaid=3158"},
-          {"title": "University Student Climate Change Academy", "desc": "National Assembly Forum on Climate Change: climate education and international climate governance training.", "url": "https://www.climateforum.or.kr/c/activity4"},
-          {"title": "GIST Climate Change Academy", "desc": "Gwangju Institute of Science and Technology: interdisciplinary climate science, energy, and policy curriculum outline (PDF).", "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html?file_id=41036&mode=D&no=176023#page=2"}
-        ],
-        resourceLink:"Visit original resource",
-        licenseNote:"Check the original resource’s license (such as KOGL) before reuse. Translation and adaptation must comply with its terms.",
-        materialsTitle:"Original teaching materials & activity records",
-        materialsText:"Presentations, teacher guides, worksheets, and simulation activities are planned for different secondary-school needs. Actual school outreach records will be added when activities have taken place.",
-        outreachNote:"School teachers or appropriate educational institutions may coordinate future activities according to curriculum needs, including civics, geography, interdisciplinary inquiry, and independent learning.",
-        outreachContact:"Academic exchange & school collaboration",
         cvTitle:"Curriculum vitae",cvDesc:"A public CV containing only verified and appropriate information.",
         cv:[
           ["Education", "Master’s degree in political science, National Sun Yat-sen University; exchange student, Pukyong National University, South Korea."],
@@ -372,15 +416,15 @@
           ["Research methods", "Comparative institutional analysis, regulatory and documentary analysis, stakeholder interviews, surveys, focus groups, and policy consultations."],
           ["Outputs & activities", "Peer-reviewed publications, policy reports, international academic exchange, and public research communication."]
         ],
-        contactTitle:"Academic exchange and school invitations",
-        contactText:"Academic exchange and educational outreach may be coordinated through appropriate institutional or school channels.",
+        contactTitle:"Academic contact",
+        contactText:"Academic exchange and research collaboration may be coordinated through appropriate institutional channels.",
         contactDefault:"An official public contact channel has not yet been specified.",
         footer:"Academic Portfolio"
       },
       ko: {
         lang:"ko",site:"개인 학술 포트폴리오",
         skip:"본문 바로가기",languageLabel:"언어 선택",navLabel:"주 메뉴",
-        nav:["소개", "연구", "학술 성과", "기후교육", "학술 이력서", "연락"],
+        nav:["소개", "연구", "학술 성과", "학술 이력서", "연락"],
         status:"선임 보조연구원 | 국립대만대학교 위험사회 및 정책연구센터",
         interestLabel:"연구 관심 분야",
         interests:["정치학과 국제관계", "환경 거버넌스 및 환경외교", "재생에너지 거버넌스", "탄소가격제", "지속가능금융"],
@@ -390,9 +434,9 @@
           "현재 국립대만대학교 위험사회 및 정책연구센터(RSPRC)에서 선임 보조연구원으로 근무하고 있습니다. 국립중산대학교 정치학연구소에서 석사학위를 취득하였으며, 대한민국 국립부경대학교에서 교환학생으로 수학한 경험이 있습니다.",
           "정치학과 국제관계 분야의 학문적 배경을 바탕으로 제도적 환경, 공공정책 및 이해관계자 간의 상호작용이 동아시아의 기후·에너지 전환에 어떠한 영향을 미치는지 연구하고 있습니다. 주요 연구 분야는 재생에너지 거버넌스, 탄소가격제 및 지속가능금융입니다. 또한 에너지·기후정책, 환경 거버넌스와 환경외교, 산업 탈탄소화, 지속가능금융 분류체계에 관심을 두고 있으며, 특히 아시아 지역의 정책 발전과 대만·한국 간 비교연구에 주목하고 있습니다.",
           "비교제도분석, 법규 및 정책문서 분석, 이해관계자 인터뷰 등의 실증적 연구 방법을 활용하여 다양한 정치경제적·제도적 맥락에서 기후정책 목표가 실현 가능한 거버넌스 메커니즘과 실제 전환 의사결정으로 이어지는 과정을 탐구하고 있습니다.",
-          "연구 성과는 Issues & Studies, Journal of Asian Public Policy, Sustainability 등의 동료심사 학술지에 게재되었습니다. 학술 연구뿐만 아니라 정책 분석, 국제 학술 교류, 대중을 위한 연구 성과 전달 및 교육 활동에도 적극적으로 참여하고 있습니다. 이를 통해 학술 연구, 공공정책 및 사회적 실천 간의 대화를 촉진하고 기후 거버넌스와 지속가능한 전환에 대한 사회적 이해를 증진하고자 합니다."
+          "연구 성과는 Wenti Yu Yanjiu (問題與研究), Journal of Asian Public Policy, Sustainability 등의 동료심사 학술지에 게재되었습니다. 학술 연구뿐만 아니라 정책 분석, 국제 학술 교류, 대중을 위한 연구 성과 전달 및 교육 활동에도 적극적으로 참여하고 있습니다. 이를 통해 학술 연구, 공공정책 및 사회적 실천 간의 대화를 촉진하고 기후 거버넌스와 지속가능한 전환에 대한 사회적 이해를 증진하고자 합니다."
         ],
-        viewResearch:"연구 분야 보기",viewOutreach:"기후교육 알아보기",
+        viewResearch:"연구 분야 보기",
         researchTitle:"연구 관심 분야",
         researchDesc:"비교제도분석과 공공정책의 관점에서 동아시아 지속가능 전환의 정치적·제도적 과제를 탐구합니다.",
         research:[
@@ -402,50 +446,7 @@
           {"title": "환경정치·외교와 거버넌스", "desc": "동아시아 비교 기후정책, 국제 협력, 중앙·지방 거버넌스와 환경외교."}
         ],
         worksTitle:"학술 성과",
-        worksDesc:"주요 동료심사 학술지 논문.",
-        works:[
-          {"title": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea.", "desc": "Issues & Studies | 2024", "url": ""},
-          {"title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea.", "desc": "Journal of Asian Public Policy | 2026 | 제1저자", "url": ""},
-          {"title": "The Predicament of Carbon Pricing Under Developmental States.", "desc": "Sustainability | 2026", "url": ""}
-        ],
         openWork:"성과 보기",
-        outreachTitle:"기후변화 교육 및 학교 방문 강연",
-        outreachLead:"기후의 미래: 교실에서 세계로",
-        outreachIntro:[
-          "기후변화는 환경과 과학의 문제일 뿐만 아니라 정치 제도, 공공정책, 경제 발전, 국제 협력, 사회적 형평성과도 관련된 문제입니다.",
-          "정치학, 국제관계, 기후·에너지 정책 연구를 바탕으로 중·고등학교 교실에 학술 연구와 글로벌 기후 거버넌스에 관한 지식을 전달하고자 합니다. 국가별 비교 사례, 상황 토론, 탐구 활동을 통해 학생들의 기후 소양, 비판적 사고 및 시민 참여 역량을 기르는 것을 목표로 합니다."
-        ],
-        outreachDesc:"강연과 자체 교육자료는 현재 기획·개발 단계입니다. 아래 주제는 제안된 내용으로 이미 운영된 수업이나 과거 학교 강연 실적이 아닙니다.",
-        talkTitle:"학교 강연 제안 주제",
-        talks:[
-          {"title": "기후변화와 우리의 미래", "meta": "중·고등학교", "desc": "기후과학, 극한기상과 일상생활을 통해 기초 기후 소양을 기릅니다."},
-          {"title": "전기는 어디에서 올까? 에너지 전환과 사회", "meta": "중·고등학교", "desc": "전력 생산 구조, 재생에너지, 에너지 안보를 이해하고 에너지 전환의 정책 선택을 토론합니다."},
-          {"title": "해상풍력, 어민과 바다: 에너지의 미래는 누가 결정할까?", "meta": "고등학교", "desc": "대만, 일본, 한국 해상풍력 사례를 통해 이해관계자의 관점과 이익공유 제도를 이해합니다."},
-          {"title": "기후외교: 세계는 어떻게 기후위기에 공동 대응할까?", "meta": "중·고등학교", "desc": "국제 기후협력, COP, 기후협상을 다양한 국가의 관점에서 살펴봅니다."},
-          {"title": "탄소 배출에 왜 가격을 매길까?", "meta": "고등학교", "desc": "탄소부담금, 탄소세, 배출권거래제를 이해하고 공공정책의 선택과 영향을 토론합니다."},
-          {"title": "기후정의: 모두가 같은 기후위기에 직면할까?", "meta": "중·고등학교", "desc": "세대, 지역, 산업 및 사회집단별 기후 위험의 차이를 살펴봅니다."},
-          {"title": "내가 시장이라면: 탄소중립 도시 만들기", "meta": "중·고등학교", "desc": "상황 토론과 정책 설계를 통해 교통, 에너지, 지방 기후 거버넌스를 탐구합니다."}
-        ],
-        formatTitle:"강연 운영 방식 (기획안)",
-        formats:[
-          {"title": "50분 | 한 차시 강연", "desc": "기후 소양, 사례 학습, 질의응답 및 성찰 활동."},
-          {"title": "100분 | 두 차시 워크숍", "desc": "주제 설명, 모둠 토론, 모의 협상 또는 정책 설계, 결과 공유."}
-        ],
-        resourcesTitle:"한국 기후변화 교육 참고자료",
-        resourcesDesc:"교사와 교육과정 개발을 위한 외부 참고자료입니다. 원래 기관의 자료로 연결되며, 본 사이트에서 제작한 교재는 아닙니다.",
-        resources:[
-          {"title": "탄소중립 학교 만들기 | 중학교 교사용·학생용 교재", "desc": "국가환경교육센터의 지도서, 학생용 교재 및 수업용 PPT.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12585"},
-          {"title": "탄소중립 학교 만들기 | 고등학교 교사용·학생용 교재", "desc": "국가환경교육센터의 고등학교 교육자료 및 수업용 PPT.", "url": "https://www.keep.go.kr/front/cntnts/cntntsDetailForm.html?cntntsid=12586"},
-          {"title": "기후변화 및 저탄소생활 실천 | 중등용 PPT", "desc": "환경부, 기상청, 교육부가 공동 발간한 기후변화 교육자료.", "url": "https://www.keep.go.kr/front/intro/envEduPlcyDta/bsnsOperDtaDetail.html?dtaid=3158"},
-          {"title": "대학생 기후변화 아카데미", "desc": "국회기후변화포럼의 기후변화 교육 및 국제 기후 거버넌스 관련 프로그램.", "url": "https://www.climateforum.or.kr/c/activity4"},
-          {"title": "GIST 기후변화 아카데미", "desc": "광주과학기술원의 기후과학, 에너지, 정책 및 제도 관련 융합형 교육과정 소개(PDF).", "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html?file_id=41036&mode=D&no=176023#page=2"}
-        ],
-        resourceLink:"원본 자료 보기",
-        licenseNote:"교육자료를 활용하기 전 공공누리 등 원본 자료의 이용조건을 확인해 주세요. 번역 및 변경 시 해당 이용허락 조건을 준수해야 합니다.",
-        materialsTitle:"자체 교육자료 및 활동 기록",
-        materialsText:"중·고등학교 교육과정에 맞춘 강연 자료, 교사용 지도안, 학습지 및 모의 활동을 기획 중입니다. 실제 학교 교육 활동이 진행된 후 기록을 추가할 예정입니다.",
-        outreachNote:"사회, 지리, 융합 탐구 및 자기주도학습 등 교육과정에 맞춰 학교 교사 또는 공식 교육기관을 통해 협의를 진행할 수 있습니다.",
-        outreachContact:"학술 교류 및 학교 협력",
         cvTitle:"학술 이력서",cvDesc:"공개에 적합하고 확인 가능한 정보만 포함합니다.",
         cv:[
           ["학력", "국립중산대학교 정치학 석사; 대한민국 국립부경대학교 교환학생."],
@@ -454,14 +455,886 @@
           ["연구 방법", "비교제도분석, 법규 및 정책문서 분석, 이해관계자 인터뷰, 설문조사, 초점집단 및 정책 자문."],
           ["성과 및 활동", "동료심사 학술 논문, 정책 보고서, 국제 학술 교류 및 연구 성과의 대중 전달."]
         ],
-        contactTitle:"학술 교류 및 학교 강연 요청",
-        contactText:"적절한 학술 기관 또는 학교의 공식 경로를 통해 학술 교류와 교육 활동을 협의할 수 있습니다.",
+        contactTitle:"학술 연락",
+        contactText:"적절한 학술 기관의 공식 경로를 통해 학술 교류 및 연구 협력을 논의할 수 있습니다.",
         contactDefault:"공식 공개 연락 경로는 아직 정해지지 않았습니다.",
         footer:"개인 학술 포트폴리오"
       }
     };
 
-    // ===== 3. 顯示邏輯 / WEBSITE LOGIC =====
+    // ===== 3. 學術成果 / PUBLICATIONS =====
+    // 新增一筆成果只需修改下列資料；原文題名、作者順序及日期請依正式出版紀錄。
+    const PUBLICATIONS = [
+  {
+    "kind": "article",
+    "date": "2026-12-23",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "2026台灣能源情勢回顧",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1797924275749",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "journal",
+    "date": "2026",
+    "authors": [
+      "Yi-Jyun Shih",
+      "Jiun-Da Lin",
+      "Yu-An Wang",
+      "Kuei-Tien Chou"
+    ],
+    "title": "Explaining Divergent Sustainable Finance Taxonomies: Comparing Taiwan and South Korea",
+    "venue": "Journal of Asian Public Policy",
+    "detail": "Online First, 1–13",
+    "url": "https://doi.org/10.1080/17516234.2026.2710794",
+    "role": "first",
+    "presentation": "",
+    "language": "en",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "journal",
+    "date": "2026",
+    "authors": [
+      "Kuei-Tien Chou",
+      "Yi-Jyun Shih",
+      "Hwa-Meei Liou"
+    ],
+    "title": "The Predicament of Carbon Pricing Under Developmental States",
+    "venue": "Sustainability",
+    "detail": "18(15), 7574",
+    "url": "https://doi.org/10.3390/su18157574",
+    "role": "corresponding",
+    "presentation": "",
+    "language": "en",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "report",
+    "date": "2026",
+    "authors": [
+      "周桂田",
+      "李仲軒",
+      "蕭彗岑",
+      "王涵",
+      "施怡君",
+      "莊勝凱"
+    ],
+    "title": "中央與地方氣候治理協作政策建議書",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "conference",
+    "date": "2025-10-31",
+    "authors": [
+      "Kuei-Tien Chou",
+      "Yi-Jyun Shih",
+      "Hwa-Meei Liou"
+    ],
+    "title": "Carbon Pricing under Developmental Environmentalism",
+    "venue": "10th International Symposium on Environmental Sociology in East Asia",
+    "detail": "National Taiwan University, Taipei, Taiwan",
+    "url": "",
+    "role": "",
+    "presentation": "",
+    "language": "en",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "conference",
+    "date": "2025-10-31",
+    "authors": [
+      "Yi-Jyun Shih",
+      "Yu-An Wang",
+      "Jiun-Da Lin",
+      "Kuei-Tien Chou"
+    ],
+    "title": "Institutional Diffusion of Sustainable Taxonomies in Asia",
+    "venue": "10th International Symposium on Environmental Sociology in East Asia",
+    "detail": "National Taiwan University, Taipei, Taiwan",
+    "url": "",
+    "role": "",
+    "presentation": "",
+    "language": "en",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2025-10-02",
+    "authors": [
+      "施怡君",
+      "李宜靜",
+      "楊莞瑜",
+      "王涵"
+    ],
+    "title": "巴黎協定十週年：NDC3.0全球盤點",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1759394940788",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "conference",
+    "date": "2025-07-16",
+    "authors": [
+      "Yi-Jyun Shih",
+      "Yu-An Wang",
+      "Jiun-Da Lin",
+      "Kuei-Tien Chou"
+    ],
+    "title": "Critical Antecedents and Junctures in Institutional Evolution: Explore the Development of Sustainable Taxonomies in Taiwan and South Korea",
+    "venue": "2025 IPSA World Congress of Political Science",
+    "detail": "COEX Convention Center, Seoul, South Korea",
+    "url": "",
+    "role": "",
+    "presentation": "",
+    "language": "en",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "conference",
+    "date": "2025-05-23",
+    "authors": [
+      "施怡君",
+      "李仲軒",
+      "周桂田"
+    ],
+    "title": "初探台灣六都氣候資料治理現況與挑戰",
+    "venue": "第十屆地方公共治理與發展研討會",
+    "detail": "台中：東海大學行政管理暨政策學系",
+    "url": "",
+    "role": "",
+    "presentation": "oral",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2025-03-14",
+    "authors": [
+      "施怡君",
+      "蕭彗岑",
+      "黃偉任",
+      "蔡其廷"
+    ],
+    "title": "2024台灣能源情勢回顧",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1741944880461",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "conference",
+    "date": "2025-03-08",
+    "authors": [
+      "施怡君",
+      "周桂田"
+    ],
+    "title": "離岸風場與利益共享機制的實踐：以臺灣彰芳暨西島離岸風場與韓國新安離岸風場之比較為例",
+    "venue": "第十屆國際學術會議：臺韓關係暨東亞韓國學研究教育的探索",
+    "detail": "高雄：國立高雄大學韓國研究中心",
+    "url": "https://korea.nuk.edu.tw/upload/ModelTemplete6/14/2025proceeding.pdf",
+    "role": "",
+    "presentation": "oral",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "media",
+    "date": "2025-02-10",
+    "authors": [],
+    "title": "【圖表解析】台灣是半導體強國，卻高度依賴進口能源？比較G20電力結構，台灣綠電發展真的太慢了嗎？",
+    "venue": "ESG永續台灣",
+    "detail": "",
+    "url": "https://esg.businesstoday.com.tw/article/category/190807/post/202502100005",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "media",
+    "date": "2025-02-07",
+    "authors": [],
+    "title": "【圖表解析】六都綠能減碳誰稱王？台南創能第一！北市節電表現最佳",
+    "venue": "ESG永續台灣",
+    "detail": "",
+    "url": "https://esg.businesstoday.com.tw/article/category/180687/post/202502070013",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2025-01-17",
+    "authors": [
+      "施怡君",
+      "徐健銘",
+      "蔡其廷"
+    ],
+    "title": "地方綠起來 脫碳百分百2.0",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1737083572912",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2024-12-20",
+    "authors": [
+      "施怡君",
+      "王渝安",
+      "蔡其廷"
+    ],
+    "title": "台大風險中心針對「聯合國氣候變化綱要公約 第29次締約方大會」（COP29）之成果回應",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1734686876485",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "conference",
+    "date": "2024-12-13",
+    "authors": [
+      "施怡君",
+      "王渝安",
+      "林竣達",
+      "周桂田"
+    ],
+    "title": "臺灣與韓國永續分類標準之研究－制度理論觀點",
+    "venue": "2024年「公共服務創新論壇：AI時代下的永續淨零治理」學術研討會",
+    "detail": "新北：國立空中大學公共行政學系",
+    "url": "",
+    "role": "",
+    "presentation": "oral",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2024-11-28",
+    "authors": [
+      "施怡君",
+      "許書容",
+      "王涵",
+      "黃偉任",
+      "趙怡萌",
+      "王瑞庚"
+    ],
+    "title": "各國能源、電力供需結構比一比",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1731311927115",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "conference",
+    "date": "2024-11-02",
+    "authors": [
+      "施怡君",
+      "王渝安",
+      "林竣達",
+      "周桂田"
+    ],
+    "title": "關鍵時刻與制度變遷：探究臺灣與韓國永續分類標準的發展",
+    "venue": "第十六屆發展研究年會",
+    "detail": "高雄：台灣發展研究學會、國立中山大學碳權研究與服務中心",
+    "url": "",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "media",
+    "date": "2024-05-15",
+    "authors": [],
+    "title": "新加坡新總理上任／黃循財最大挑戰：綠電怎麼來？如何達到2050電力去碳化？",
+    "venue": "ESG永續台灣",
+    "detail": "",
+    "url": "https://esg.businesstoday.com.tw/article/category/187309/post/202405150034",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "talk",
+    "date": "2024-04-18",
+    "authors": [
+      "施怡君",
+      "許書容"
+    ],
+    "title": "海洋能治理的挑戰與展望",
+    "venue": "第二屆海洋能產業發展論壇",
+    "detail": "集思台大會議中心",
+    "url": "",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "media",
+    "date": "2024-04-16",
+    "authors": [],
+    "title": "離岸風電如何與漁業共好？一文看懂丹麥、英國、日本怎麼做？",
+    "venue": "ESG永續台灣",
+    "detail": "",
+    "url": "https://esg.businesstoday.com.tw/article/category/180692/post/202404160028",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "media",
+    "date": "2024-01-04",
+    "authors": [],
+    "title": "直擊台灣地熱現場：盤點過去發展失敗六大原因！一表看懂台東、高雄利害關係人有何差異？",
+    "venue": "ESG永續台灣",
+    "detail": "",
+    "url": "https://esg.businesstoday.com.tw/article/category/180694/post/202401040011",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "journal",
+    "date": "2024",
+    "authors": [
+      "黃慧慈",
+      "施怡君"
+    ],
+    "title": "離岸風電與漁業之衝突與調和：日本新潟縣和韓國新安郡協調機制分析",
+    "venue": "問題與研究",
+    "detail": "63(2), 125–180",
+    "url": "https://wenti.nccu.edu.tw/issue_detail.aspx?docData_id=5377",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "Balancing Offshore Wind Energy and Fisheries: A Comparative Analysis of Coordination Mechanisms in Niigata Prefecture, Japan, and Sin-an Gun, South Korea",
+    "venueEn": "Wenti Yu Yanjiu (問題與研究)"
+  },
+  {
+    "kind": "article",
+    "date": "2023-12-28",
+    "authors": [
+      "施怡君",
+      "王涵",
+      "蕭彗岑",
+      "許書容"
+    ],
+    "title": "前瞻能源的後起之秀：地熱、生質能及海洋能一次看",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729062655570",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "media",
+    "date": "2023-12-28",
+    "authors": [
+      "康昱涵",
+      "施怡君"
+    ],
+    "title": "一表看懂歐盟、中國、東協永續分類標準差異",
+    "venue": "ESG永續台灣",
+    "detail": "",
+    "url": "https://esg.businesstoday.com.tw/article/category/180687/post/202312280008",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2023-12-25",
+    "authors": [
+      "蕭彗岑",
+      "王涵",
+      "施怡君",
+      "徐健銘"
+    ],
+    "title": "2023公民地熱論壇紀實：前進台東、高雄地熱第一線",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728268166946",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2023-12-22",
+    "authors": [
+      "康昱涵",
+      "施怡君"
+    ],
+    "title": "解讀歐盟、中國、東協的永續分類標準",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728268584543",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "conference",
+    "date": "2023-11-04",
+    "authors": [
+      "Yi-Jyun Shih",
+      "Kuei-Tien Chou"
+    ],
+    "title": "Perceptions of Offshore Wind Power and Benefit Sharing: A Comparative Study of Changfang & Xidao, Taiwan and Sin-an, South Korea",
+    "venue": "9th International Symposium on Environmental Sociology in East Asia (ISESEA-9)",
+    "detail": "Yokohama, Japan",
+    "url": "",
+    "role": "",
+    "presentation": "oral",
+    "language": "en",
+    "englishTitle": "",
+    "venueEn": "",
+    "endDate": "2023-11-06"
+  },
+  {
+    "kind": "article",
+    "date": "2023-03-25",
+    "authors": [
+      "施怡君",
+      "王涵",
+      "黃偉任",
+      "許書容"
+    ],
+    "title": "2022台灣能源情勢回顧",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/zh-tw/m01-3/en-trans/open-energy/1767-2022-open-energy-review.html",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "talk",
+    "date": "2023-03-03",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "離岸風電與漁業之衝突與調和：日本和韓國的利益共享與協調機制之案例分析",
+    "venue": "財團法人環境權保障基金會、漁民權益暨環境永續中心",
+    "detail": "",
+    "url": "",
+    "role": "",
+    "presentation": "online",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "journal",
+    "date": "2023",
+    "authors": [
+      "林木興",
+      "施怡君",
+      "周桂田"
+    ],
+    "title": "臺灣永續治理法制建構初探－永續資訊揭露及其法律轉型",
+    "venue": "全國律師月刊",
+    "detail": "27(8), 5–15",
+    "url": "https://www.twba.org.tw/upload/article/20230815/603d9e9906404ae09d012775c6f82000/603d9e9906404ae09d012775c6f82000.pdf",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "conference",
+    "date": "2022-11-18",
+    "authors": [
+      "黃慧慈",
+      "施怡君"
+    ],
+    "title": "離岸風電與漁業之衝突與調和：日本和韓國的利益共享與協調機制之案例分析",
+    "venue": "第十四屆發展研究年會",
+    "detail": "花蓮：國立東華大學臺灣文化學系",
+    "url": "",
+    "role": "",
+    "presentation": "oral",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "",
+    "endDate": "2022-11-20"
+  },
+  {
+    "kind": "article",
+    "date": "2022-09-22",
+    "authors": [
+      "施怡君",
+      "王涵",
+      "徐健銘"
+    ],
+    "title": "地方是淨零的關鍵！臺灣地方淨零治理的回顧與展望",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729062808139",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "media",
+    "date": "2022-08-15",
+    "authors": [],
+    "title": "碳中和 vs. 能源安全 南韓尹錫悅的能源政策「三支箭」",
+    "venue": "倡議家",
+    "detail": "",
+    "url": "https://ubrand.udn.com/ubrand/story/12117/6538179",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2022-07-26",
+    "authors": [
+      "王奕陽",
+      "卓如吟",
+      "施怡君"
+    ],
+    "title": "俄烏戰爭對全球氣候政治和能源轉型影響分析",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729132581306",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "media",
+    "date": "2022-07-21",
+    "authors": [],
+    "title": "【倡議家電台】不想輸韓國！淨零減碳韓國怎麼做？",
+    "venue": "倡議家電台",
+    "detail": "",
+    "url": "https://ubrand.udn.com/ubrand/story/12117/6475604",
+    "role": "",
+    "presentation": "podcast",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2022-05-12",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "韓國總統大選後，碳中和政策將何去何從？（I）",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729073589723",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2022-05-12",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "韓國總統大選後，碳中和政策將何去何從？（II）",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729073510734",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2022-04-25",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "新加坡拚2050年電力部門去碳轉型 進口電力、氫氣、太陽能、儲能系統是關鍵",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/zh-tw/m01-3/en-trans/1692-2050.html",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "media",
+    "date": "2022-04-13",
+    "authors": [],
+    "title": "淨零生活轉型需政策介入",
+    "venue": "聯合報民意論壇",
+    "detail": "",
+    "url": "https://udn.com/news/story/7339/6231916",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2022-02-24",
+    "authors": [
+      "施怡君",
+      "黃慧慈"
+    ],
+    "title": "風機來了！離岸風電業與漁業大對決：除了漁業補償外，還能怎麼做？",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1727941908522",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2022-01-27",
+    "authors": [
+      "王涵",
+      "施怡君"
+    ],
+    "title": "各國減碳宣言歲末大盤點！走在東亞前端的日本、韓國怎麼邁向「碳中和」？",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729237193166",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "media",
+    "date": "2022-01-05",
+    "authors": [],
+    "title": "台灣行不行——各國電動車政策大評比",
+    "venue": "CSR@天下",
+    "detail": "",
+    "url": "https://csr.cw.com.tw/article/42336",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": ""
+  },
+  {
+    "kind": "article",
+    "date": "2021-12-23",
+    "authors": [
+      "王瑞庚",
+      "王奕陽",
+      "王涵",
+      "胡祐瑄",
+      "施怡君",
+      "趙怡萌"
+    ],
+    "title": "不止救北極熊和太平洋小島、氣候行動搶救你我的健康！WHO對COP26提出支持氣候行動的專題報告",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728633229686",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2021-12-20",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "運具電動化政策獨步東亞！韓國全國上下總動員推動零排放車輛轉型",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728877828277",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2021-12-13",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "淨零承諾獨步東亞！韓國6地方領先簽署COP26零排放車輛轉型宣言",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728637349026",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2021-11-09",
+    "authors": [
+      "施怡君",
+      "胡祐瑄",
+      "趙怡萌",
+      "黃慧慈"
+    ],
+    "title": "台灣行不行——各國電動車政策大評比",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1729239297736",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2021-10-27",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "世界工廠將如何邁向淨零 建立有「中國特色」的碳市場",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728885396813",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  },
+  {
+    "kind": "article",
+    "date": "2021-09-14",
+    "authors": [
+      "施怡君"
+    ],
+    "title": "美國重返氣候戰場：拜登氣候政策大扭轉&各州氣候行動盤點",
+    "venue": "國立臺灣大學風險社會與政策研究中心",
+    "detail": "",
+    "url": "https://rsprc.ntu.edu.tw/web/research/research_in.jsp?lang=tw&rp_id=RP1728890817551",
+    "role": "",
+    "presentation": "",
+    "language": "zh",
+    "englishTitle": "",
+    "venueEn": "Risk Society and Policy Research Center, National Taiwan University"
+  }
+];
+    const WORK_KINDS = ["journal","conference","report","article","media","talk"];
+    const WORK_UI = {
+      zh:{
+        categories:{all:"全部",journal:"期刊論文",conference:"研討會論文",report:"研究報告",article:"專題文章",media:"媒體報導",talk:"演講紀錄"},
+        desc:"期刊論文、研討會發表、研究報告、專題文章及公共參與紀錄。",categoryLabel:"成果分類",yearLabel:"年份",allYears:"全部年份",
+        annualTitle:"歷年學術成果統計",annualTotal:"筆紀錄",annualNote:"依完整成果清單統計，包含媒體刊登及演講；點選年度可查看該年所有成果。",annualRow:(year,total)=>`${year} 年，共 ${total} 筆`,
+        count:(n,total)=>`顯示 ${n} / ${total} 筆紀錄`,empty:"此分類及年份暫無紀錄，請調整篩選條件。",
+        roles:{first:"第一作者",corresponding:"通訊作者"},formats:{oral:"口頭發表",podcast:"廣播／Podcast",online:"線上講座"},open:"閱讀原文",doi:"DOI",original:"原文題名"
+      },
+      en:{
+        categories:{all:"All",journal:"Journal Articles",conference:"Conference Papers",report:"Research Reports",article:"Research & Commentary",media:"Media Coverage",talk:"Invited Talks & Presentations"},
+        desc:"Journal articles, conference papers, research reports, public-facing writing, media coverage and talks. Bibliographic titles and bylines retain the original publication language.",categoryLabel:"Publication type",yearLabel:"Year",allYears:"All years",
+        annualTitle:"Academic outputs by year",annualTotal:"records",annualNote:"Counts include all listed records, including media coverage and talks. Select a year to view all its records.",annualRow:(year,total)=>`${year}, ${total} records`,
+        count:(n,total)=>`${n} of ${total} records`,empty:"No records match these filters. Try another category or year.",
+        roles:{first:"First author",corresponding:"Corresponding author"},formats:{oral:"Oral presentation",podcast:"Radio / Podcast",online:"Online lecture"},open:"Read original",doi:"DOI",original:"Original title"
+      },
+      ko:{
+        categories:{all:"전체",journal:"학술지 논문",conference:"학술대회 발표",report:"연구보고서",article:"연구·정책 기고",media:"언론 보도",talk:"초청 강연 및 발표"},
+        desc:"학술지 논문, 학술대회 발표, 연구보고서, 정책 기고, 언론 보도 및 강연 기록입니다. 제목과 저자명은 원문 표기를 유지합니다.",categoryLabel:"성과 유형",yearLabel:"연도",allYears:"전체 연도",
+        annualTitle:"연도별 학술 성과",annualTotal:"건",annualNote:"언론 보도 및 강연을 포함한 전체 기록 기준입니다. 연도를 선택하면 해당 연도의 모든 기록을 볼 수 있습니다.",annualRow:(year,total)=>`${year}년, 총 ${total}건`,
+        count:(n,total)=>`전체 ${total}건 중 ${n}건`,empty:"해당 조건의 기록이 없습니다. 유형 또는 연도를 변경해 주세요.",
+        roles:{first:"제1저자",corresponding:"교신저자"},formats:{oral:"구두 발표",podcast:"라디오 / 팟캐스트",online:"온라인 강연"},open:"원문 보기",doi:"DOI",original:"원문 제목"
+      }
+    };
+    const workState = {category:"journal",year:"all"};
+    let activeLang = "zh";
+
+    // ===== 4. 顯示邏輯 / WEBSITE LOGIC =====
     // 這一段不需要修改；它負責介面及三語切換。
     const byId = id => document.getElementById(id);
     const setText = (id,value) => { byId(id).textContent = value; };
@@ -501,9 +1374,138 @@
         container.append(article);
       }
     }
+    function dateLabel(item,lang){
+      if(item.date.length===4) return "";
+      const date = value=>new Intl.DateTimeFormat(lang==="zh"?"zh-TW":lang==="ko"?"ko-KR":"en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"}).format(new Date(value+"T00:00:00Z"));
+      return date(item.date)+(item.endDate?" – "+date(item.endDate):"");
+    }
+    function renderWorkList(lang){
+      const ui=WORK_UI[lang],list=byId("worksList");
+      const matched=PUBLICATIONS.filter(item=>(workState.category==="all"||item.kind===workState.category)&&(workState.year==="all"||item.date.slice(0,4)===workState.year));
+      setText("workCount",ui.count(matched.length,PUBLICATIONS.length));
+      list.replaceChildren();
+      if(!matched.length){const p=node("p",ui.empty);p.className="publication-empty";list.append(p);return}
+      let year="";
+      for(const item of matched){
+        const y=item.date.slice(0,4);
+        if(y!==year){
+          year=y;const h=node("h3",year);h.className="publication-year";list.append(h);
+        }
+        const article=node("article");article.className="publication-entry";article.dataset.kind=item.kind;article.dataset.year=y;
+        const officialEnglish=lang!=="zh"&&item.englishTitle;
+        const h=node("h4"),title=officialEnglish?item.englishTitle:item.title,href=safeLink(item.url);
+        h.lang=officialEnglish||item.language==="en"?"en":"zh-Hant";
+        if(href){const a=node("a",title);a.href=href;a.target="_blank";a.rel="noopener noreferrer";h.append(a)}
+        else h.textContent=title;
+        article.append(h);
+        if(officialEnglish){
+          const original=node("p",ui.original+": "+item.title);original.className="publication-original";original.lang="zh-Hant";article.append(original)
+        }
+        if(item.authors.length){
+          const byline=node("p");byline.className="publication-authors";byline.lang=item.language==="en"?"en":"zh-Hant";
+          for(const [i,author] of item.authors.entries()){
+            if(i>0) byline.append(document.createTextNode(item.language==="zh"?"、":i===item.authors.length-1?(i===1?" and ":", and "):", "));
+            byline.append(author==="施怡君"||author==="Yi-Jyun Shih"?node("strong",author):document.createTextNode(author))
+          }
+          byline.append(document.createTextNode(item.language==="zh"?"（"+y+"）":" ("+y+")"));
+          article.append(byline);
+        }
+        const meta=node("p");meta.className="publication-meta";
+        const venue=lang!=="zh"&&item.venueEn?item.venueEn:item.venue;
+        if(venue){meta.append(node(item.kind==="journal"?"em":"span",venue))}
+        for(const v of [item.detail,dateLabel(item,lang)].filter(Boolean)) {
+          if(meta.childNodes.length) meta.append(document.createTextNode(" · "));
+          meta.append(document.createTextNode(v))
+        }
+        if(meta.childNodes.length) article.append(meta);
+        const badges=node("div");badges.className="publication-badges";
+        const labels=[workState.category==="all"?ui.categories[item.kind]:"",item.role?ui.roles[item.role]:"",item.presentation?ui.formats[item.presentation]:""].filter(Boolean);
+        for(const label of labels){const tag=node("span",label);tag.className="publication-tag";badges.append(tag)}
+        if(href){const a=node("a",href.startsWith("https://doi.org/")?ui.doi:ui.open);a.className="publication-link";a.href=href;a.target="_blank";a.rel="noopener noreferrer";badges.append(a)}
+        if(badges.childNodes.length) article.append(badges);
+        list.append(article);
+      }
+    }
+    function updateAnnualSelection(){
+      for(const row of byId("annualChart").children){
+        row.setAttribute("aria-pressed",String(workState.category==="all"&&workState.year===row.dataset.year));
+      }
+    }
+    function renderAnnualStats(lang){
+      const ui=WORK_UI[lang],chart=byId("annualChart");
+      const annual=new Map();
+      for(const item of PUBLICATIONS){
+        const year=item.date.slice(0,4);
+        if(!annual.has(year))annual.set(year,{total:0});
+        annual.get(year).total++;
+      }
+      const maxCount=Math.max(1,...Array.from(annual.values(),v=>v.total));
+      const targetStep=Math.ceil(maxCount/4);
+      const magnitude=10**Math.floor(Math.log10(targetStep));
+      const step=[1,2,3,5,10].map(i=>i*magnitude).find(i=>i>=targetStep);
+      const scale=step*4;
+      byId("annualPlot").style.setProperty("--annual-years",Math.max(annual.size,1));
+      const axis=byId("annualAxis"),grid=byId("annualGrid");
+      axis.replaceChildren();grid.replaceChildren();
+      for(let tick=scale;tick>=0;tick-=step){
+        const axisLabel=node("span",String(tick));axisLabel.className="annual-tick";axisLabel.style.bottom=(tick/scale*100)+"%";axis.append(axisLabel);
+        const line=node("span");line.className="annual-gridline";line.style.bottom=(tick/scale*100)+"%";grid.append(line);
+      }
+      setText("annualTitle",ui.annualTitle);
+      byId("annualTotal").replaceChildren(node("strong",String(PUBLICATIONS.length)),node("span",ui.annualTotal));
+      setText("annualNote",ui.annualNote);
+      chart.setAttribute("aria-label",ui.annualTitle);
+      chart.replaceChildren(...Array.from(annual.entries()).sort((a,b)=>a[0].localeCompare(b[0])).map(([year,stats])=>{
+        const row=node("button");row.type="button";row.className="annual-row";row.dataset.year=year;row.dataset.total=String(stats.total);
+        const label=node("span",year);label.className="annual-year";
+        const track=node("span");track.className="annual-track";track.setAttribute("aria-hidden","true");
+        track.style.setProperty("--annual-bar-height",(stats.total/scale*100)+"%");
+        const bar=node("span");bar.className="annual-bar";
+        const count=node("span",String(stats.total));count.className="annual-number";
+        row.setAttribute("aria-label",ui.annualRow(year,stats.total));
+        row.title=ui.annualRow(year,stats.total);
+        track.append(bar,count);
+        row.append(track,label);
+        row.addEventListener("click",()=>{
+          workState.category="all";workState.year=workState.year===year&&row.getAttribute("aria-pressed")==="true"?"all":year;
+          const categories=byId("workCategories");
+          for(const b of categories.children)b.setAttribute("aria-pressed",String(b.dataset.category==="all"));
+          byId("workYear").value=workState.year;
+          renderWorkList(activeLang);updateAnnualSelection();
+        });
+        return row;
+      }));
+      updateAnnualSelection();
+    }
+    function renderWorkControls(lang){
+      const ui=WORK_UI[lang];
+      setText("worksDesc",ui.desc);
+      setText("workYearLabel",ui.yearLabel);
+      const categories=byId("workCategories");
+      categories.setAttribute("aria-label",ui.categoryLabel);
+      categories.replaceChildren(...["all",...WORK_KINDS].map(kind=>{
+        const count=kind==="all"?PUBLICATIONS.length:PUBLICATIONS.filter(item=>item.kind===kind).length;
+        const b=node("button",ui.categories[kind]+" ("+count+")");b.type="button";b.dataset.category=kind;
+        b.setAttribute("aria-pressed",String(workState.category===kind));
+        b.addEventListener("click",()=>{
+          workState.category=kind;
+          for(const button of categories.children)button.setAttribute("aria-pressed",String(button.dataset.category===kind));
+          renderWorkList(activeLang);updateAnnualSelection();
+        });
+        return b;
+      }));
+      const year=byId("workYear");
+      const years=["all",...Array.from(new Set(PUBLICATIONS.map(item=>item.date.slice(0,4)))).sort().reverse()];
+      year.replaceChildren(...years.map(value=>{const option=node("option",value==="all"?ui.allYears:value);option.value=value;return option}));
+      year.value=workState.year;
+      year.onchange=()=>{workState.year=year.value;renderWorkList(activeLang);updateAnnualSelection()};
+      renderAnnualStats(lang);
+      renderWorkList(lang);
+    }
     function render(lang,updateUrl=false){
       if(!Object.hasOwn(DATA,lang)) lang="zh";
       const d=DATA[lang];
+      activeLang=lang;
       document.documentElement.lang=d.lang;
       document.title=PROFILE.name[lang]+" | "+d.site;
       document.querySelector('meta[name="description"]').content=d.intro[0];
@@ -513,9 +1515,11 @@
       for(const button of document.querySelectorAll("[data-lang]")){
         button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
       }
+      const showOutreach=lang==="zh";
       const nav=byId("nav");
+      const visibleIds=sectionIds.filter(id=>showOutreach || id!=="outreach");
       nav.replaceChildren(...d.nav.map((label,i)=>{
-        const a=node("a",label);a.href="#"+sectionIds[i];return a;
+        const a=node("a",label);a.href="#"+visibleIds[i];return a;
       }));
       setText("name",PROFILE.name[lang]);
       const alt=lang==="zh"?PROFILE.name.en:PROFILE.name.zh;
@@ -533,20 +1537,29 @@
       else{pdf.hidden=true;pdf.removeAttribute("href")}
       setText("heroTitle",d.hero);
       byId("intro").replaceChildren(...d.intro.map(paragraph=>node("p",paragraph)));
-      setText("researchButton",d.viewResearch);setText("outreachButton",d.viewOutreach);
+      setText("researchButton",d.viewResearch);
+      byId("outreachButton").hidden=!showOutreach;
+      byId("outreach").hidden=!showOutreach;
+      if(showOutreach) setText("outreachButton",d.viewOutreach);
+      // If switching away from Chinese while viewing outreach, reset the section anchor.
+      const currentAnchor=document.getElementById(location.hash.slice(1));
+      if(!showOutreach && currentAnchor && byId("outreach").contains(currentAnchor)){
+        try{const url=new URL(location.href);url.hash="about";history.replaceState(null,"",url);byId("about").scrollIntoView({behavior:"instant"})}catch{}
+      }
       setText("researchTitle",d.researchTitle);setText("researchDesc",d.researchDesc);
       renderItems("researchCards",d.research,d.openWork);
-      setText("worksTitle",d.worksTitle);setText("worksDesc",d.worksDesc);
-      renderItems("worksList",d.works,d.openWork);
-      setText("outreachTitle",d.outreachTitle);setText("outreachLead",d.outreachLead);
-      byId("outreachIntro").replaceChildren(...d.outreachIntro.map(p=>node("p",p)));
-      setText("outreachDesc",d.outreachDesc);setText("talkTitle",d.talkTitle);
-      renderItems("talkCards",d.talks,d.openWork,"h4");
-      setText("formatTitle",d.formatTitle);renderItems("formatCards",d.formats,d.openWork,"h4");
-      setText("resourcesTitle",d.resourcesTitle);setText("resourcesDesc",d.resourcesDesc);
-      renderItems("resourceList",d.resources,d.resourceLink,"h4");setText("licenseNote",d.licenseNote);
-      setText("materialsTitle",d.materialsTitle);setText("materialsText",d.materialsText);
-      setText("outreachNote",d.outreachNote);setText("outreachContact",d.outreachContact);
+      setText("worksTitle",d.worksTitle);
+      renderWorkControls(lang);
+      if(showOutreach){
+        renderItems("talkCards",d.talks,d.openWork,"h4");
+        const formUrl=safeLink(OUTREACH_FORM_URL);
+        const isOpen=!!formUrl && new URL(formUrl,location.href).protocol==="https:";
+        byId("requestPreview").hidden=isOpen;
+        byId("requestFormLink").hidden=!isOpen;
+        if(isOpen) byId("requestFormLink").href=formUrl;
+        else byId("requestFormLink").removeAttribute("href");
+        setText("requestStatus",isOpen?"由學校或機構承辦人透過正式申請表單提出邀約。":"目前尚未開放申請，以下為邀約表單預覽。");
+      }
       setText("cvTitle",d.cvTitle);setText("cvDesc",d.cvDesc);
       const cvList=byId("cvList");cvList.replaceChildren();
       for(const [label,value] of d.cv){cvList.append(node("dt",label),node("dd",value))}
