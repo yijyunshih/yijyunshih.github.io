@@ -217,8 +217,17 @@
 
     /* Climate education — inherits the academic site's palette and responsive grids. */
     .climate-intro{margin:16px 0 0;padding:22px 24px;background:#eaf0ea;border:1px solid #d0dfd4;border-radius:7px}
-    .climate-intro p{font-size:.95rem;margin:0 0 10px;color:var(--muted)}
-    .climate-intro p:last-child{margin-bottom:0}
+    .lecture-subtitle{font-family:var(--heading);font-weight:700;font-size:1.25rem;line-height:1.45;margin:0 0 14px;color:var(--accent)}
+    .lecture-origin-copy p,.climate-intro p{font-size:.95rem;line-height:1.9;margin:0 0 15px;color:var(--muted)}
+    .lecture-origin-copy p:last-child,.climate-intro p:last-child{margin-bottom:0}
+    .education-goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .education-goals .item{border-left:3px solid var(--accent);min-width:0}
+    .education-goals .item:last-child{grid-column:1/-1}
+    #outreach .education-goals .item h4{color:var(--accent);display:flex;align-items:center;gap:9px}
+    .education-goal-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;border-radius:6px;background:#e8f0e9;color:var(--accent)}
+    .education-goal-icon svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:760px){.education-goals{grid-template-columns:1fr}}
+    @media print{.education-goals .item{break-inside:avoid}}
     .outreach-group{margin-top:26px}
     .outreach-heading{font-size:1.1rem;margin:0 0 12px;line-height:1.4;color:var(--ink)}
     #outreach .item h4{font-size:1rem;line-height:1.5;margin:0 0 8px}
@@ -344,22 +353,44 @@
         <h2 class="section-title" id="outreachTitle">氣候變遷教育與公共參與</h2>
         <p class="section-desc" lang="en">Climate Education &amp; Public Engagement</p>
         <div class="outreach-subnav" aria-label="教育推廣導覽">
+          <a href="#lecture-origin">校園講座緣起</a>
           <a href="#lecture-intro">校園講座介紹</a>
+          <a href="#lecture-goals">教育目標</a>
           <a href="#lecture-topics">講座主題</a>
           <a href="#lecture-request">演講邀約</a>
           <a href="#lecture-faq">常見問題</a>
         </div>
-        <div class="outreach-group" id="lecture-intro">
-          <h3 class="outreach-heading">校園講座介紹</h3>
+        <div class="outreach-group" id="lecture-origin" aria-labelledby="lectureOriginTitle">
+          <h3 class="outreach-heading" id="lectureOriginTitle">校園講座緣起</h3>
+          <div class="climate-intro lecture-origin-copy">
+            <h4 class="lecture-subtitle">從研究現場走進校園</h4>
+            <p>2027年，在累積五年多的研究經驗後，期盼將學術研究與政策分析所累積的知識，轉化為回饋社會的實際行動。過去在研究現場與不同領域利害關係人的交流，也促使自己思考：除了期刊論文與政策報告，學術研究是否能透過教育與知識分享，為社會帶來更多價值？</p>
+            <p>氣候變遷與能源轉型不僅是當代社會的重要課題，也是青年世代將持續面對的挑戰。因此，以2027年作為校園教育推廣計畫的起點，期盼將能源與氣候教育帶進臺灣各地的校園，讓不同年齡與學習階段的學生，都有機會理解這些與自身未來息息相關的議題。</p>
+            <p>教育的意義不在於提供所有問題的答案，而在於激發好奇心與探索未知的動力。透過貼近生活的案例與多元觀點的交流，引導學生理解日常生活與公共政策之間的關係，培養獨立思考、資訊判斷與關心公共事務的能力，並逐步建立對世界的理解與國際視野。</p>
+            <p>對於即將邁入大學階段的高中生，也期盼透過講座拓展他們對跨領域學習的認識，讓氣候政策、能源與永續發展成為探索未來學習方向的更多可能。</p>
+            <p>一場講座或許無法立即帶來改變，但如果能讓學生開始關心自己的家鄉、對世界產生更多好奇，或願意主動理解一個原本陌生的公共議題，那麼這份努力便具有意義。</p>
+            <p>讓學術研究走出研究室、走進校園，成為青年世代理解社會與探索世界的一扇窗。期盼青年不只是氣候變遷挑戰的承受者，更能成為探索未來、參與公共事務與推動社會改變的重要力量。</p>
+          </div>
+        </div>
+        <div class="outreach-group" id="lecture-intro" aria-labelledby="lectureIntroTitle">
+          <h3 class="outreach-heading" id="lectureIntroTitle">校園講座介紹</h3>
           <div class="climate-intro">
-            <h4 style="font-size:1.25rem;margin:0 0 10px;color:var(--accent)">讓氣候教育走進校園</h4>
-            <p>氣候變遷不僅是環境與科學議題，也涉及政治制度、公共政策、經濟發展、國際合作及社會公平。</p>
-            <p>以政治學、國際關係及氣候能源政策為基礎，透過國際比較案例、生活議題與情境討論，協助學生理解氣候變遷背後的政治、經濟與社會脈絡，培養氣候素養、批判思考與全球公民素養。</p>
+            <h4 class="lecture-subtitle">讓能源與氣候教育走進生活</h4>
+            <p>氣候變遷與能源轉型是當代社會的重要課題，也與每個人的日常生活及未來息息相關。從日常用電、交通方式、極端氣候到地方環境的變化，氣候與能源議題其實就在我們身邊。</p>
+            <p>以氣候變遷、能源轉型及永續發展為核心，透過生活案例、國際經驗、圖像解析與互動討論，將較為複雜的氣候與能源知識轉化為貼近學生生活的學習內容，引導學生認識臺灣與世界正在面對的環境挑戰。</p>
+            <p>學習不需要從艱深的理論或專業知識開始，而是從觀察生活、提出問題與探索未知出發。依據不同年齡、學習階段及學校課程需求調整內容，讓學生在開放的學習氛圍中交流想法、理解不同觀點，培養自主思考與主動探索的能力。</p>
+            <p>期盼讓氣候與能源教育不只是知識的累積，更是一個認識生活、理解世界與探索未來的契機，讓學生不僅認識氣候變遷與能源轉型，更能從關心生活周遭的環境開始，逐步建立永續意識，探索永續發展與自身未來的更多可能。</p>
           </div>
-          <div class="cards" style="margin-top:13px">
-            <article class="item"><h4>適合對象</h4><p>國中、高中職學生及教育推廣機構；內容可依學生程度與課程目標規劃。</p></article>
-            <article class="item"><h4>講座形式（規劃中）</h4><p>50 分鐘單節專題講座或 100 分鐘雙節互動工作坊，亦可依課程需求討論。</p></article>
-          </div>
+        </div>
+        <div class="outreach-group" id="lecture-goals" aria-labelledby="lectureGoalsTitle">
+          <h3 class="outreach-heading" id="lectureGoalsTitle">教育目標</h3>
+          <ul class="education-goals">
+            <li class="item"><h4><span class="education-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 4.5c-5.8 0-11 2.3-11 8.3 0 2.8 1.9 4.7 4.6 4.7 5.4 0 7.2-5.4 6.4-13Z"/><path d="M4 20c3-5.2 6.9-8.7 11.9-10.8"/></svg></span>氣候與能源素養</h4><p>認識氣候變遷、能源轉型與永續發展的基本概念，理解氣候與能源議題和日常生活之間的關係。</p></li>
+            <li class="item"><h4><span class="education-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M8 10.5l1.8 1.8 3.6-3.6"/></svg></span>獨立思考與資訊判斷</h4><p>透過案例解析與多元觀點交流，培養主動探索、資訊判讀及獨立思考的能力。</p></li>
+            <li class="item"><h4><span class="education-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M15 4.4a3 3 0 0 1 0 5.2M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M17 13a4 4 0 0 1 4 4v2"/></svg></span>社會關懷與公共參與</h4><p>關心生活周遭的環境與地方發展，培養社會責任感，並思考參與公共事務及永續行動的可能性。</p></li>
+            <li class="item"><h4><span class="education-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9Z"/></svg></span>國際視野與全球公民素養</h4><p>透過各國氣候行動與能源發展案例，認識聯合國永續發展目標（SDGs），理解臺灣與世界的連結，培養全球公民意識。</p></li>
+            <li class="item"><h4><span class="education-goal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3.2 2.8 8.8 2.8 12 0v-5M22 9v7"/></svg></span>跨領域學習與生涯探索</h4><p>認識氣候、能源、環境與永續發展相關的跨領域知識及大學課程，拓展未來學習方向與生涯選擇。</p></li>
+          </ul>
         </div>
         <div class="outreach-group" id="lecture-topics">
           <h3 class="outreach-heading">講座主題</h3>
