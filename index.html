@@ -62,7 +62,18 @@
     .status{font-size:.93rem;color:var(--muted);margin:0 0 24px}
     .aside-label{font-weight:700;font-size:.85rem;margin:24px 0 8px;color:var(--accent)}
     .interests{margin:0;padding-left:19px;color:var(--muted);font-size:.92rem}
-    .quicklink{display:block;margin-top:10px;font-size:.93rem}
+    /* Compact academic profile links beneath research interests. */
+    .profile-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:19px}
+    .profile-link{display:inline-flex;align-items:center;gap:9px;min-width:115px;padding:5px 3px 6px;border-bottom:1px solid #bdcfc2;color:var(--accent);font-size:.89rem;font-weight:650;line-height:1.4;text-decoration:none;white-space:nowrap}
+    .profile-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;width:19px;height:19px;color:currentColor}
+    .profile-icon svg{display:block;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .profile-icon-text{border:1.3px solid currentColor;font-family:"Inter",sans-serif;font-size:10px;font-weight:750;line-height:1;letter-spacing:-.35px}
+    .profile-icon-orcid{border-radius:50%}
+    .profile-icon-linkedin{border-radius:3px}
+
+    a.profile-link[href]:hover{border-bottom-color:var(--accent);color:#163f35}
+    a.profile-link[aria-disabled="true"]{color:#718078;border-bottom-color:#d5ddd5;cursor:default}
+    @media(max-width:760px){.profile-links{margin-top:17px}}
     .content{min-width:0}
     section{margin:0 0 42px;scroll-margin-top:24px}
     .hero{padding:0 0 28px;border-bottom:1px solid var(--line)}
@@ -82,13 +93,6 @@
     .plain-list{display:grid;gap:0;border-top:1px solid var(--line)}
     .plain-list .item{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:15px 0}
     .outreach-note{border-left:3px solid var(--accent);background:#eaf0ea;padding:12px 16px;margin:16px 0 0;color:var(--ink);font-size:.91rem}
-    .cv-list{display:grid;grid-template-columns:135px 1fr;margin:0;border-top:1px solid var(--line)}
-    .cv-list dt,.cv-list dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
-    .cv-list dt{font-weight:700;font-size:.93rem;padding-right:14px}
-    .cv-list dd{color:var(--muted);font-size:.94rem}
-    .contact{padding:20px 22px;border:1px solid var(--line);background:var(--white);border-radius:7px}
-    .contact p{margin:0 0 10px}
-    .contact p:last-child{margin-bottom:0}
     footer{background:var(--white);border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:20px 24px;font-size:.82rem}
     @media(max-width:760px){
       html{scroll-padding-top:1rem}
@@ -98,7 +102,6 @@
       .interests{display:flex;flex-wrap:wrap;gap:4px 24px;padding-left:18px}
       .cards{grid-template-columns:1fr}
       nav{gap:8px 17px}
-      .cv-list{grid-template-columns:100px 1fr}
       .hero h2{font-size:2rem}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -263,8 +266,11 @@
       <p class="status" id="status"></p>
       <h2 class="aside-label" id="interestLabel"></h2>
       <ul class="interests" id="interests"></ul>
-      <a class="quicklink" id="cvLink" href="#cv"></a>
-      <a class="quicklink" id="pdfLink" hidden></a>
+      <div class="profile-links" id="profileLinks" role="group" aria-label="Academic profiles">
+        <a class="profile-link" id="cvDownloadLink" download="SHIH_YI_JYUN_CV.pdf" role="link" aria-disabled="true"><span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg></span><span>CV</span></a>
+        <a class="profile-link" id="orcidLink" href="https://orcid.org/0009-0007-0962-680X" target="_blank" rel="noopener noreferrer"><span class="profile-icon profile-icon-text profile-icon-orcid" aria-hidden="true">iD</span><span>ORCID</span></a>
+        <a class="profile-link" id="linkedinLink" href="https://www.linkedin.com/in/yijyunshih/" target="_blank" rel="noopener noreferrer"><span class="profile-icon profile-icon-text profile-icon-linkedin" aria-hidden="true">in</span><span>LinkedIn</span></a>
+      </div>
     </aside>
     <main class="content" id="main">
       <section class="hero" id="about" aria-labelledby="heroTitle">
@@ -395,18 +401,6 @@
           </div>
         </div>
       </section>
-      <section id="cv" aria-labelledby="cvTitle">
-        <h2 class="section-title" id="cvTitle"></h2>
-        <p class="section-desc" id="cvDesc"></p>
-        <dl class="cv-list" id="cvList"></dl>
-      </section>
-      <section id="contact" aria-labelledby="contactTitle">
-        <h2 class="section-title" id="contactTitle"></h2>
-        <div class="contact">
-          <p id="contactText"></p>
-          <p id="contactMethod"></p>
-        </div>
-      </section>
       <noscript>本網站的語言及內容顯示需要 JavaScript。請開啟瀏覽器的 JavaScript 功能。 JavaScript is required to display the site.</noscript>
     </main>
   </div>
@@ -420,6 +414,16 @@
     // Fill in only information that is appropriate for public release.
     // 正式開放邀約前保持空白；日後可填入經確認且適合公開的 HTTPS 申請表單網址。
     const OUTREACH_FORM_URL = "";
+    // Upload a public, privacy-safe CV named cv.pdf beside index.html.
+    // PDF existence is checked automatically on GitHub Pages, so no code edit is needed.
+    const CV_FILE_NAME = "cv.pdf";
+    const CV_UI={
+      zh:{group:"學術履歷與研究者連結",label:"下載學術履歷（PDF）",pending:"履歷 PDF 尚未上傳",checking:"正在確認履歷檔案…"},
+      en:{group:"Academic profile links",label:"Download CV (PDF)",pending:"CV PDF not yet available",checking:"Checking CV availability…"},
+      ko:{group:"학술 이력 및 연구자 링크",label:"학술 이력서 다운로드 (PDF)",pending:"이력서 PDF 준비 중",checking:"이력서 파일을 확인하는 중…"}
+    };
+    let cvAvailable=false;
+    let cvChecking=true;
     const PROFILE = {
       name: {
         zh: "施怡君",
@@ -428,22 +432,19 @@
       },
       // 原始 WebP 已嵌入檔案。若要更換，可填入其他已公開的相對檔名（如 "photo.jpg"）或留空。
       portrait: "data:image/webp;base64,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",
-      cvPdf: { zh: "", en: "", ko: "" }, // 例如 "CV_ZH.pdf"，先上傳去除私人資料的 PDF
-      contact: { zh: "", en: "", ko: "" } // 建議填適合公開的機構／教師協調管道，不填私人聯絡資訊
     };
 
     // ===== 2. 網站內容 / EDIT YOUR CONTENT =====
     // 研究方向、成果及學術經歷依照已提供的資料整理；演講為建議主題，非過往演講紀錄。
-    // 修改 PUBLICATIONS 和 cv 前，請確認資訊及成果真實，附上可公開的連結。
+    // 修改 PUBLICATIONS 前，請確認資訊及成果真實，附上可公開的連結。
     const DATA = {
       zh: {
         lang: "zh-Hant", site: "",
         skip: "跳至主要內容", languageLabel: "語言選擇", navLabel: "主要導覽",
-        nav: ["關於我", "研究方向", "學術成果", "教育推廣", "學術履歷", "聯絡"],
+        nav: ["關於我", "研究方向", "學術成果", "教育推廣"],
         status:"資深助理研究員｜國立臺灣大學風險社會與政策研究中心",
         interestLabel: "研究興趣",
         interests:["再生能源治理", "氣候金融與碳定價", "永續金融與轉型金融", "東亞氣候政治與政策比較"],
-        cvLink: "瀏覽學術履歷", download: "下載公開版履歷（PDF）",
         hero:"東亞氣候、能源與治理",
         intro:[
           "我目前任職於國立臺灣大學風險社會與政策研究中心，擔任資深助理研究員，於國立中山大學政治學研究所取得碩士學位，並曾赴韓國國立釜慶大學（Pukyong National University）進行交換學生研修。",
@@ -471,25 +472,15 @@
           {"title": "氣候正義：每個人面對的氣候危機都一樣嗎？", "meta": "國中・高中", "desc": "探討世代、地區、產業與不同群體所面對的氣候風險。"},
           {"title": "如果我是市長：打造淨零城市", "meta": "國中・高中", "desc": "透過情境討論與政策設計，思考交通、能源與地方氣候治理。"}
         ],
-        cvTitle:"學術履歷",cvDesc:"公開版履歷僅呈現適合公開且可查證的資料。",
-        cv:[
-          ["教育背景", "國立中山大學政治學研究所碩士。"],
-          ["現職", "國立臺灣大學風險社會與政策研究中心 資深助理研究員（2023.11–至今）。"],
-          ["研究經歷", "國立臺灣大學風險社會與政策研究中心 助理研究員（2021.8–2023.11）；國立中山大學海洋政策研究中心 專任研究助理（2020.3–2020.12）。"]
-        ],
-        contactTitle:"學術聯絡",
-        contactText:"歡迎透過適當的學術及機構管道進行研究交流與合作。",
-        contactDefault:"正式公開聯絡管道尚待設定。",
         footer:""
       },
       en: {
         lang:"en", site:"Academic Portfolio",
         skip:"Skip to main content",languageLabel:"Language selection",navLabel:"Main navigation",
-        nav:["About", "Research", "Publications", "CV", "Contact"],
+        nav:["About", "Research", "Publications"],
         status:"Senior Assistant Researcher | Risk Society and Policy Research Center, National Taiwan University",
         interestLabel:"Research interests",
         interests:["Renewable Energy Governance", "Climate Finance & Carbon Pricing", "Sustainable & Transition Finance", "East Asian Climate Politics & Policy Comparison"],
-        cvLink:"View curriculum vitae",download:"Download public CV (PDF)",
         hero:"Climate, Energy & Governance in East Asia",
         intro:[
           "I am a Senior Assistant Researcher at the Risk Society and Policy Research Center (RSPRC), National Taiwan University. I hold a master’s degree in political science from National Sun Yat-sen University and previously studied as an exchange student at Pukyong National University in South Korea.",
@@ -508,27 +499,15 @@
         ],
         worksTitle:"Publications & Engagement",
         openWork:"View work",
-        cvTitle:"Curriculum vitae",cvDesc:"A public CV containing only verified and appropriate information.",
-        cv:[
-          ["Education", "Master’s degree in political science, National Sun Yat-sen University; exchange student, Pukyong National University, South Korea."],
-          ["Current position", "Senior Assistant Researcher, Risk Society and Policy Research Center, National Taiwan University (Nov 2023–present)."],
-          ["Research experience", "Assistant Researcher, RSPRC, National Taiwan University (Aug 2021–Nov 2023); prior research experience at National Sun Yat-sen University."],
-          ["Research methods", "Comparative institutional analysis, regulatory and documentary analysis, stakeholder interviews, surveys, focus groups, and policy consultations."],
-          ["Outputs & activities", "Peer-reviewed publications, policy reports, international academic exchange, and public research communication."]
-        ],
-        contactTitle:"Academic contact",
-        contactText:"Academic exchange and research collaboration may be coordinated through appropriate institutional channels.",
-        contactDefault:"An official public contact channel has not yet been specified.",
         footer:"Academic Portfolio"
       },
       ko: {
         lang:"ko",site:"",
         skip:"본문 바로가기",languageLabel:"언어 선택",navLabel:"주 메뉴",
-        nav:["소개", "연구", "학술 성과", "학술 이력서", "연락"],
+        nav:["소개", "연구", "학술 성과"],
         status:"선임 보조연구원 | 국립대만대학교 위험사회 및 정책연구센터",
         interestLabel:"연구 관심 분야",
         interests:["재생에너지 거버넌스", "기후금융과 탄소가격제", "지속가능금융과 전환금융", "동아시아 기후정치와 정책 비교"],
-        cvLink:"학술 이력서 보기",download:"공개용 이력서 다운로드 (PDF)",
         hero:"동아시아의 기후·에너지와 거버넌스",
         intro:[
           "현재 국립대만대학교 위험사회 및 정책연구센터(RSPRC)에서 선임 보조연구원으로 근무하고 있습니다. 국립중산대학교 정치학연구소에서 석사학위를 취득하였으며, 대한민국 국립부경대학교에서 교환학생으로 수학한 경험이 있습니다.",
@@ -547,17 +526,6 @@
         ],
         worksTitle:"학술 성과",
         openWork:"성과 보기",
-        cvTitle:"학술 이력서",cvDesc:"공개에 적합하고 확인 가능한 정보만 포함합니다.",
-        cv:[
-          ["학력", "국립중산대학교 정치학 석사; 대한민국 국립부경대학교 교환학생."],
-          ["현직", "국립대만대학교 위험사회 및 정책연구센터 선임 보조연구원 (2023년 11월–현재)."],
-          ["연구 경험", "국립대만대학교 위험사회 및 정책연구센터 보조연구원 (2021년 8월–2023년 11월); 국립중산대학교 연구 경험."],
-          ["연구 방법", "비교제도분석, 법규 및 정책문서 분석, 이해관계자 인터뷰, 설문조사, 초점집단 및 정책 자문."],
-          ["성과 및 활동", "동료심사 학술 논문, 정책 보고서, 국제 학술 교류 및 연구 성과의 대중 전달."]
-        ],
-        contactTitle:"학술 연락",
-        contactText:"적절한 학술 기관의 공식 경로를 통해 학술 교류 및 연구 협력을 논의할 수 있습니다.",
-        contactDefault:"공식 공개 연락 경로는 아직 정해지지 않았습니다.",
         footer:""
       }
     };
@@ -1119,7 +1087,8 @@
     "venueEn": "",
     "topics": [
       "finance"
-    ]
+    ],
+    "hideAuthors": true
   },
   {
     "kind": "article",
@@ -1708,7 +1677,7 @@
     // 這一段不需要修改；它負責介面及三語切換。
     const byId = id => document.getElementById(id);
     const setText = (id,value) => { byId(id).textContent = value; };
-    const sectionIds = ["about","research","works","outreach","cv","contact"];
+    const sectionIds = ["about","research","works","outreach"];
     function node(tag,value){
       const el = document.createElement(tag);
       if (value !== undefined) el.textContent = value;
@@ -1882,7 +1851,7 @@
         if(officialEnglish){
           const original=node("p",ui.original+": "+item.title);original.className="publication-original";original.lang="zh-Hant";article.append(original)
         }
-        if(item.authors.length){
+        if(item.authors.length&&!item.hideAuthors){
           const byline=node("p");byline.className="publication-authors";byline.lang=item.language==="en"?"en":"zh-Hant";
           for(const [i,author] of item.authors.entries()){
             if(i>0) byline.append(document.createTextNode(item.language==="zh"?"、":i===item.authors.length-1?(i===1?" and ":", and "):", "));
@@ -1986,6 +1955,29 @@
       syncWorkFilters(lang);
       renderWorkList(lang);
     }
+    function renderCVDownload(lang){
+      const ui=CV_UI[lang],link=byId("cvDownloadLink");
+      byId("profileLinks").setAttribute("aria-label",ui.group);
+      link.setAttribute("aria-disabled",String(!cvAvailable));
+      const description=cvAvailable?ui.label:(cvChecking?ui.checking:ui.pending);
+      link.setAttribute("aria-label",description);link.title=description;
+      if(cvAvailable){link.href=CV_FILE_NAME}
+      else{link.removeAttribute("href")}
+    }
+    async function checkCVAvailability(){
+      try{
+        const target=new URL(CV_FILE_NAME,location.href);
+        if(!["http:","https:"].includes(target.protocol)||typeof fetch!=="function")return;
+        const res=await fetch(target.href,{method:"HEAD",cache:"no-store",credentials:"same-origin"});
+        const contentType=(res.headers.get("content-type")||"").toLowerCase();
+        cvAvailable=res.ok&&(contentType.includes("application/pdf")||contentType.includes("application/octet-stream"));
+      }catch{
+        cvAvailable=false;
+      }finally{
+        cvChecking=false;
+        renderCVDownload(activeLang);
+      }
+    }
     function render(lang,updateUrl=false){
       if(!Object.hasOwn(DATA,lang)) lang="zh";
       const d=DATA[lang];
@@ -2015,16 +2007,17 @@
       else {portrait.hidden=true;portrait.removeAttribute("src")}
       portrait.onerror=()=>{portrait.hidden=true};
       byId("interests").replaceChildren(...d.interests.map(s=>node("li",s)));
-      setText("cvLink",d.cvLink);
-      const pdf=byId("pdfLink"),pdfUrl=safeLink(PROFILE.cvPdf[lang]);
-      if(pdfUrl){pdf.href=pdfUrl;pdf.textContent=d.download;pdf.hidden=false}
-      else{pdf.hidden=true;pdf.removeAttribute("href")}
+      renderCVDownload(lang);
       setText("heroTitle",d.hero);
       byId("intro").replaceChildren(...d.intro.map(paragraph=>node("p",paragraph)));
       setText("researchButton",d.viewResearch);
       byId("outreachButton").hidden=!showOutreach;
       byId("outreach").hidden=!showOutreach;
       if(showOutreach) setText("outreachButton",d.viewOutreach);
+      // Old links to removed CV/contact sections now return to the introduction.
+      if(["#cv","#contact"].includes(location.hash)){
+        try{const url=new URL(location.href);url.hash="about";history.replaceState(null,"",url);byId("about").scrollIntoView({behavior:"instant"})}catch{}
+      }
       // If switching away from Chinese while viewing outreach, reset the section anchor.
       const currentAnchor=document.getElementById(location.hash.slice(1));
       if(!showOutreach && currentAnchor && byId("outreach").contains(currentAnchor)){
@@ -2044,11 +2037,6 @@
         else byId("requestFormLink").removeAttribute("href");
         setText("requestStatus",isOpen?"由學校或機構承辦人透過正式申請表單提出邀約。":"目前尚未開放申請，以下為邀約表單預覽。");
       }
-      setText("cvTitle",d.cvTitle);setText("cvDesc",d.cvDesc);
-      const cvList=byId("cvList");cvList.replaceChildren();
-      for(const [label,value] of d.cv){cvList.append(node("dt",label),node("dd",value))}
-      setText("contactTitle",d.contactTitle);setText("contactText",d.contactText);
-      setText("contactMethod",PROFILE.contact[lang]||d.contactDefault);
       setText("footer","© "+new Date().getFullYear()+" "+PROFILE.name[lang]+(d.footer?" · "+d.footer:""));
       if(updateUrl){
         try{const url=new URL(location.href);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch{}
@@ -2058,6 +2046,7 @@
       button.addEventListener("click",()=>render(button.dataset.lang,true));
     }
     render(new URLSearchParams(location.search).get("lang")||"zh");
+    checkCVAvailability();
   </script>
 </body>
 </html>
