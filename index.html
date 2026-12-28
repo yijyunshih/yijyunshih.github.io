@@ -6,12 +6,38 @@
   <meta name="description" content="政治學、國際關係、環境政治、環境外交與永續金融的個人學術網站。">
   <title>個人學術網站 | Academic Portfolio</title>
   <style>
-    :root{
-      --ink:#182c3b; --muted:#52636b; --accent:#245b50;
-      --paper:#f8f7f3; --white:#fff; --line:#dce2dd;
-      --heading:Georgia,"Noto Serif TC","PMingLiU",serif;
-      --body:system-ui,"Microsoft JhengHei","Malgun Gothic",sans-serif;
-    }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+
+  :root {
+    --ink: #182c3b;
+    --muted: #52636b;
+    --accent: #245b50;
+    --paper: #f8f7f3;
+    --white: #fff;
+    --line: #dce2dd;
+
+    --heading: "Inter", "Noto Sans TC", sans-serif;
+    --body: "Inter", "Noto Sans TC", sans-serif;
+  }
+
+  /* 繁體中文 */
+  html[lang="zh-Hant"] {
+    --heading: "Noto Sans TC", "Inter", sans-serif;
+    --body: "Noto Sans TC", "Inter", sans-serif;
+  }
+
+  /* 英文 */
+  html[lang="en"] {
+    --heading: "Inter", sans-serif;
+    --body: "Inter", sans-serif;
+  }
+
+  /* 韓文 */
+  html[lang="ko"] {
+    --heading: "Pretendard", "Malgun Gothic", sans-serif;
+    --body: "Pretendard", "Malgun Gothic", sans-serif;
+  }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:8rem}
     body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--body)}
